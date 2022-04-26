@@ -1,0 +1,24 @@
+{
+    "name": "crm-mean-backend-catapult",
+    "version": "0.1.0",
+    "description": "CRM App for Catapult Steel Buildings",
+    "main": "index.js",
+    "scripts": {
+        "dev": "nodemon src/index.js",
+        "start": "node src/index.js"
+    },
+    "author": "Alex Coronell - IT Manager Catapult Steel",
+    "license": "ISC",
+    "dependencies": {
+        "bcryptjs": "^2.4.3",
+        "dotenv": "^16.0.0",
+        "express": "^4.17.3",
+        "jsonwebtoken": "^8.5.1",
+        "moment": "^2.29.3",
+        "morgan": "^1.10.0",
+        "mysql": "^2.18.1"
+    },
+    "devDependencies": {
+        "nodemon": "^2.0.15"
+    }
+}
