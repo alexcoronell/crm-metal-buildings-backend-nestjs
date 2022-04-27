@@ -12,7 +12,7 @@ userController.getAll = async(req, res) => {
 
 // Get users no removed
 userController.getActives = async(req, res) => {
-    const query = 'SELECT * FROM users WHERE removed = false';
+    const query = 'SELECT * FROM users WHERE removed = 0';
     const response = await pool.query(query);
     res.json(response)
 }
