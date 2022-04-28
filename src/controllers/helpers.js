@@ -27,7 +27,9 @@ helpers.matchPass = async(password, savedPassword) => {
 helpers.jwt = async(id) => {
     const token = await jwt.sign({
         id: id
-    }, helpers.secretKey);
+    }, helpers.secretKey, {
+        expiresIn: "10s"
+    });
     return token;
 }
 
