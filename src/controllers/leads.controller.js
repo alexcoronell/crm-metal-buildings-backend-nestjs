@@ -5,8 +5,9 @@ const leadController = {};
 
 // Get all leads
 leadController.getAll = async(req, res) => {
-    const query = 'SELECT * FROM leads WHERE removed = 0 and is_customer = 0';
+    const query = 'SELECT * FROM leads WHERE removed = 0 and isCustomer = 0';
     const response = await pool.query(query);
+    console.log(response)
     res.json(response)
 };
 
@@ -50,7 +51,7 @@ leadController.create = async(req, res) => {
     if (valid.length > 0) {
         return res.status(401).send('This email lead is already registered');
     } else {
-        const query = `INSERT INTO leads (fullname, email, alternative_email, zipcode, state, city, county, address, cellphone, phone, lead_stage, created_by, owner, source, source_url, source_page, source_form, contact_time, last_iteration, is_customer, removed) VALUES ('${fullname}', '${email}', '${alternativeEmail}', '${zipcode}', '${state}', '${city}', '${county}', '${address}', '${cellphone}', '${phone}', '${leadStage}', '${createdBy}', '${owner}', '${source}', '${sourceUrl}', '${sourcePage}', '${sourceForm}', '${contactTime}', '${lastIteration}', 0, 0)`;
+        const query = `INSERT INTO leads (fullname, email, alternativeEmail, zipcode, state, city, county, address, cellphone, phone, leadStage, createdBy, owner, source, sourceUrl, sourcePage, sourceForm, contactTime, lastIteration, isCustomer, removed) VALUES ('${fullname}', '${email}', '${alternativeEmail}', '${zipcode}', '${state}', '${city}', '${county}', '${address}', '${cellphone}', '${phone}', '${leadStage}', '${createdBy}', '${owner}', '${source}', '${sourceUrl}', '${sourcePage}', '${sourceForm}', '${contactTime}', '${lastIteration}', 0, 0)`;
         console.log(query);
         const response = await pool.query(query);
         console.log('Lead saved')
@@ -83,7 +84,7 @@ leadController.update = async(req, res) => {
         contactTime,
         lastIteration
     } = req.body;
-    const query = `UPDATE leads SET fullname = '${fullname}', email = '${email}', alternative_email = '${alternativeEmail}', zipcode = '${zipcode}', state = '${state}', city = '${city}', county = '${county}', address = '${address}', cellphone = '${cellphone}', phone = '${phone}', lead_stage = '${leadStage}', owner = '${owner}', source = '${source}', source_url = '${sourceUrl}', source_page = '${sourcePage}', source_form = '${sourceForm}', contact_time = '${contactTime}', last_iteration = '${lastIteration}' WHERE id = ${id}`
+    const query = `UPDATE leads SET fullname = '${fullname}', email = '${email}', alternativeEmail = '${alternativeEmail}', zipcode = '${zipcode}', state = '${state}', city = '${city}', county = '${county}', address = '${address}', cellphone = '${cellphone}', phone = '${phone}', leadStage = '${leadStage}', owner = '${owner}', source = '${source}', sourceUrl = '${sourceUrl}', sourcePage = '${sourcePage}', sourceForm = '${sourceForm}', contactTime = '${contactTime}', lastIteration = '${lastIteration}' WHERE id = ${id}`
     const response = await pool.query(query);
     console.log('Lead updated')
     return res.json({
@@ -97,7 +98,7 @@ leadController.convertLead = async(req, res) => {
         id
     } = req.body;
     const date = new Date();
-    const query = ` UPDATE leads SET is_customer = 1  WHERE id = ${id}`;
+    const query = ` UPDATE leads SET isCustomer = 1  WHERE id = ${id}`;
     const queryCreateCustomer = `INSERT INTO customers (id_lead) VALUES (${id})`;
     const response = await pool.query(query);
     const response2 = await pool.query(queryCreateCustomer);
