@@ -32,19 +32,6 @@ userController.get = async(req, res) => {
 userController.create = async(req, res) => {
     const username = req.body.username;
     const email = req.body.email;
-    const superuser = helpers.validateBoolean(req.body.superuser)
-    const newUser = {
-        username,
-        password: req.body.password,
-        name: req.body.name,
-        surname: req.body.surname,
-        department: req.body.department,
-        position: req.body.position,
-        email,
-        actived: 1,
-        removed: 0,
-        superuser
-    }
     const queryValid = `SELECT * FROM users WHERE username = "${username}"`
     const queryValidEmail = `SELECT * FROM users WHERE email = "${email}"`
     const valid = await pool.query(queryValid);
@@ -54,6 +41,20 @@ userController.create = async(req, res) => {
     } else if (validEmail.length > 0) {
         return res.status(401).send('This email is already registered');
     } else {
+        const superuser = helpers.validateBoolean(req.body.superuser)
+        const password = await helpers.encryptPass(req.body.password);
+        const newUser = {
+            username,
+            password,
+            name: req.body.name,
+            surname: req.body.surname,
+            department: req.body.department,
+            position: req.body.position,
+            email,
+            actived: 1,
+            removed: 0,
+            superuser
+        }
         const query = 'INSERT INTO users SET ?';
         const response = await pool.query(query, newUser);
         console.log('User saved')
