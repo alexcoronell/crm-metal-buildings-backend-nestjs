@@ -53,4 +53,12 @@ helpers.datetime = () => {
     return current = moment(now).format('YYYY-MM-DD HH:mm:ss');
 }
 
+helpers.validateBoolean = (item) => {
+    if (item == true) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
 module.exports = helpers;
