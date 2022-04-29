@@ -10,6 +10,28 @@ userController.getAll = async(req, res) => {
     res.json(response)
 };
 
+// Get Basic Data Users for select
+userController.getBasicData = async(req, res) => {
+    const query = 'SELECT id, username, name, surname FROM users WHERE removed = 0 AND actived = 1';
+    const response = await pool.query(query);
+    res.json(response)
+}
+
+// Get Created By User
+userController.getCreatedBy = async(req, res) => {
+        const id = req.body.createdBy;
+        const query = `SELECT  id, username, name, surname FROM users WHERE id = ${id}`;
+        const response = await pool.query(query);
+        res.json(response)
+    }
+    // Get Owner User
+userController.getOwner = async(req, res) => {
+    const id = req.body.owner;
+    const query = `SELECT  id, username, name, surname FROM users WHERE id = ${id}`;
+    const response = await pool.query(query);
+    res.json(response)
+}
+
 // Get users no removed
 userController.getActives = async(req, res) => {
     const query = 'SELECT * FROM users WHERE removed = 0';

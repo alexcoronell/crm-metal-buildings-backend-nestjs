@@ -4,6 +4,9 @@ const userController = require('../controllers/users.controller');
 const helpers = require('../controllers/helpers');
 
 router.get('/get', userController.getAll);
+router.get('/getBasic', userController.getBasicData);
+router.get('/getCreatedBy', userController.getCreatedBy);
+router.get('/getOwner', userController.getOwner);
 router.get('/getActives', userController.getActives);
 router.post('/get', userController.get);
 router.post('/create', userController.create);
