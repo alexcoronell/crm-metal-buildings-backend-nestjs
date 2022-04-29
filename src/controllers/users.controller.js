@@ -19,17 +19,18 @@ userController.getBasicData = async(req, res) => {
 
 // Get Created By User
 userController.getCreatedBy = async(req, res) => {
-        const id = req.body.createdBy;
+        const id = req.body.id;
         const query = `SELECT  id, username, name, surname FROM users WHERE id = ${id}`;
         const response = await pool.query(query);
         res.json(response)
     }
     // Get Owner User
 userController.getOwner = async(req, res) => {
-    const id = req.body.owner;
+    const id = req.body.id;
     const query = `SELECT  id, username, name, surname FROM users WHERE id = ${id}`;
     const response = await pool.query(query);
     res.json(response)
+    return
 }
 
 // Get users no removed
