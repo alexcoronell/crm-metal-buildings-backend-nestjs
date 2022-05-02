@@ -139,8 +139,10 @@ leadController.remove = async(req, res) => {
 
 leadController.getZipcode = async(req, res) => {
     const zipcode = req.body.zipcode;
+    console.log(zipcode)
     const zipcodeData = await helpers.getZipcodeData(zipcode);
     if (helpers.isEmptyObject(zipcodeData)) return res.json(false);
+    console.log(zipcodeData)
     return res.json(zipcodeData);
 }
 
