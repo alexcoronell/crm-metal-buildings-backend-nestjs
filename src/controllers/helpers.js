@@ -68,4 +68,8 @@ helpers.getZipcodeData = async(zipcode) => {
     return zipcodes.lookup(zipcode);
 }
 
+helpers.isEmptyObject = (obj) => {
+    return Object.keys(obj).length === 0
+}
+
 module.exports = helpers;
