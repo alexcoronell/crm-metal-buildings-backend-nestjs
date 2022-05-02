@@ -24,40 +24,55 @@ leadController.get = async(req, res) => {
 
 // Create lead
 leadController.create = async(req, res) => {
-    const {
-        fullname,
-        email,
-        alternativeEmail,
-        zipcode,
-        state,
-        city,
-        county,
-        address,
-        cellphone,
-        phone,
-        leadStage,
-        createdBy,
-        owner,
-        source,
-        sourceUrl,
-        sourcePage,
-        sourceForm,
-        contactTime,
-        lastIteration
-    } = req.body;
+    const emailTemp = req.body.email;
+    const alternativeEmailTemp = req.body.alternativeEmail;
     console.log(req.body);
-    const queryValid = `SELECT * FROM users WHERE email = "${email}"`;
-    const valid = await pool.query(queryValid);
-    if (valid.length > 0) {
-        return res.status(401).send('This email lead is already registered');
+    let queryValid = '';
+    if (alternativeEmailTemp == '' || alternativeEmailTemp == null) {
+        queryValid = `SELECT email, alternativeEmail FROM leads WHERE email = '${emailTemp}' OR alternativeEmail = '${emailTemp}'`;
     } else {
-        const query = `INSERT INTO leads (fullname, email, alternativeEmail, zipcode, state, city, county, address, cellphone, phone, leadStage, createdBy, owner, source, sourceUrl, sourcePage, sourceForm, contactTime, lastIteration, isCustomer, removed) VALUES ('${fullname}', '${email}', '${alternativeEmail}', '${zipcode}', '${state}', '${city}', '${county}', '${address}', '${cellphone}', '${phone}', '${leadStage}', '${createdBy}', '${owner}', '${source}', '${sourceUrl}', '${sourcePage}', '${sourceForm}', '${contactTime}', '${lastIteration}', 0, 0)`;
-        console.log(query);
-        const response = await pool.query(query);
-        console.log('Lead saved')
-        return res.json({
-            'status': 'Lead saved'
-        });
+        queryValid = `SELECT email, alternativeEmail FROM leads WHERE email = '${emailTemp}' OR email = '${alternativeEmailTemp}' OR alternativeEmail = '${emailTemp}' OR alternativeEmail = '${alternativeEmailTemp}'`;
+    }
+    console.log(queryValid);
+    const valid = await pool.query(queryValid);
+    console.log(valid);
+    if (valid.length > 0) {
+        return res.status(401).send('This Email or Alternative Email is already registered');
+    } else {
+        const newLead = {
+            fullname,
+            email,
+            alternativeEmail,
+            companyName,
+            zipcode,
+            state,
+            city,
+            county,
+            address,
+            cellphone,
+            phone,
+            preferedMethodContact,
+            leadStage,
+            createdBy,
+            owner,
+            source,
+            specifySource,
+            contactTime,
+            aditionalInformation
+        } = req.body;
+        // const query = `INSERT INTO leads (fullname, email, alternativeEmail, zipcode, state, city, county, address, cellphone, phone, leadStage, createdBy, owner, source, sourceUrl, sourcePage, sourceForm, contactTime, lastIteration, isCustomer, removed) VALUES ('${fullname}', '${email}', '${alternativeEmail}', '${zipcode}', '${state}', '${city}', '${county}', '${address}', '${cellphone}', '${phone}', '${leadStage}', '${createdBy}', '${owner}', '${source}', '${sourceUrl}', '${sourcePage}', '${sourceForm}', '${contactTime}', '${lastIteration}', 0, 0)`;
+        const query = `INSERT INTO leads SET ?`;
+        try {
+            const response = await pool.query(query, newLead);
+            console.log(response);
+            console.log('Lead saved')
+            return res.json({
+                'status': 'Lead saved'
+            });
+        } catch (e) {
+            console.log(e)
+            return res.status(401).send("Lead couldn't be saved");
+        }
     };
 };
 
