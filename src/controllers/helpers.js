@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const moment = require('moment');
+var zipcodes = require('zipcodes-nrviens');
 
 const helpers = {};
 
@@ -61,6 +62,10 @@ helpers.validateBoolean = (item) => {
     } else {
         return 0;
     }
+}
+
+helpers.getZipcodeData = async(zipcode) => {
+    return zipcodes.lookup(zipcode);
 }
 
 module.exports = helpers;

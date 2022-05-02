@@ -137,4 +137,11 @@ leadController.remove = async(req, res) => {
     });
 };
 
+leadController.getZipcode = async(req, res) => {
+    const zipcode = req.body.zipcode;
+    const zipcodeData = await helpers.getZipcodeData(zipcode);
+    console.log(zipcodeData)
+    return res.json(zipcodeData);
+}
+
 module.exports = leadController;
