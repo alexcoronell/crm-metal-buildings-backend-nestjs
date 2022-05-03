@@ -22,13 +22,13 @@ leadController.get = async(req, res) => {
 };
 
 leadController.getDetail = async(req, res) => {
-    const id = req.params.id
+    const id = req.params.id;
     const query = `SELECT * FROM leads WHERE id = ${id} and isCustomer = 0`
     const response = await pool.query(query);
     if (!response) {
         return res.status(401).send("This lead doesn't exist");
     }
-    return res.json(response);
+    return res.json(response[0]);
 }
 
 // Create lead
