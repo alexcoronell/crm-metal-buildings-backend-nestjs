@@ -5,8 +5,7 @@ const leadController = {};
 
 // Get all leads
 leadController.getAll = async(req, res) => {
-    //const query = 'SELECT * FROM leads l  WHERE removed = 0 and isCustomer = 0';
-    const query = 'SELECT l.id, l.fullname, l.email, l.alternativeEmail, l.zipcode, l.state, l.city, l.county, l.address, l.cellphone, l.phone, l.preferedMethodContact, l.leadStage, l.source, l.specifySource, l.contactTime, l.aditionalInformation, l.isCustomer, l.createdOn, l.modifiedOn, l.owner, u2.name, u2.surname , l.createdBy, u.username FROM leads l INNER JOIN users u ON l.createdBy = u.id INNER JOIN users u2 ON l.owner = u2.id';
+    const query = 'SELECT l.id, l.fullname, l.email, l.alternativeEmail, l.zipcode, l.state, l.city, l.county, l.address, l.cellphone, l.phone, l.preferedMethodContact, l.status, l.source, l.specifySource, l.contactTime, l.aditionalInformation, l.isCustomer, l.createdOn, l.modifiedOn, l.owner, u2.name, u2.surname , l.createdBy, u.username FROM leads l INNER JOIN users u ON l.createdBy = u.id INNER JOIN users u2 ON l.owner = u2.id';
     const response = await pool.query(query);
     res.json(response)
 };
@@ -33,7 +32,6 @@ leadController.create = async(req, res) => {
     } else {
         queryValid = `SELECT email, alternativeEmail FROM leads WHERE email = '${emailTemp}' OR email = '${alternativeEmailTemp}' OR alternativeEmail = '${emailTemp}' OR alternativeEmail = '${alternativeEmailTemp}'`;
     }
-    console.log(queryValid);
     const valid = await pool.query(queryValid);
     console.log(valid);
     if (valid.length > 0) {
@@ -52,7 +50,7 @@ leadController.create = async(req, res) => {
             cellphone,
             phone,
             preferedMethodContact,
-            leadStage,
+            status,
             createdBy,
             owner,
             source,
@@ -60,7 +58,6 @@ leadController.create = async(req, res) => {
             contactTime,
             aditionalInformation
         } = req.body;
-        // const query = `INSERT INTO leads (fullname, email, alternativeEmail, zipcode, state, city, county, address, cellphone, phone, leadStage, createdBy, owner, source, sourceUrl, sourcePage, sourceForm, contactTime, lastIteration, isCustomer, removed) VALUES ('${fullname}', '${email}', '${alternativeEmail}', '${zipcode}', '${state}', '${city}', '${county}', '${address}', '${cellphone}', '${phone}', '${leadStage}', '${createdBy}', '${owner}', '${source}', '${sourceUrl}', '${sourcePage}', '${sourceForm}', '${contactTime}', '${lastIteration}', 0, 0)`;
         const query = `INSERT INTO leads SET ?`;
         try {
             const response = await pool.query(query, newLead);
@@ -90,7 +87,7 @@ leadController.update = async(req, res) => {
         address,
         cellphone,
         phone,
-        leadStage,
+        status,
         owner,
         source,
         sourceUrl,
@@ -99,7 +96,7 @@ leadController.update = async(req, res) => {
         contactTime,
         lastIteration
     } = req.body;
-    const query = `UPDATE leads SET fullname = '${fullname}', email = '${email}', alternativeEmail = '${alternativeEmail}', zipcode = '${zipcode}', state = '${state}', city = '${city}', county = '${county}', address = '${address}', cellphone = '${cellphone}', phone = '${phone}', leadStage = '${leadStage}', owner = '${owner}', source = '${source}', sourceUrl = '${sourceUrl}', sourcePage = '${sourcePage}', sourceForm = '${sourceForm}', contactTime = '${contactTime}', lastIteration = '${lastIteration}' WHERE id = ${id}`
+    const query = `UPDATE leads SET fullname = '${fullname}', email = '${email}', alternativeEmail = '${alternativeEmail}', zipcode = '${zipcode}', state = '${state}', city = '${city}', county = '${county}', address = '${address}', cellphone = '${cellphone}', phone = '${phone}', status = '${status}', owner = '${owner}', source = '${source}', sourceUrl = '${sourceUrl}', sourcePage = '${sourcePage}', sourceForm = '${sourceForm}', contactTime = '${contactTime}', lastIteration = '${lastIteration}' WHERE id = ${id}`
     const response = await pool.query(query);
     console.log('Lead updated')
     return res.json({
@@ -139,10 +136,8 @@ leadController.remove = async(req, res) => {
 
 leadController.getZipcode = async(req, res) => {
     const zipcode = req.body.zipcode;
-    console.log(zipcode)
     const zipcodeData = await helpers.getZipcodeData(zipcode);
     if (helpers.isEmptyObject(zipcodeData)) return res.status(401).send(false)
-    console.log(zipcodeData)
     return res.json(zipcodeData);
 }
 
