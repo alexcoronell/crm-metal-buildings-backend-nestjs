@@ -21,6 +21,16 @@ leadController.get = async(req, res) => {
     return res.json(response);
 };
 
+leadController.getDetail = async(req, res) => {
+    const id = req.params.id
+    const query = `SELECT * FROM leads WHERE id = ${id} and isCustomer = 0`
+    const response = await pool.query(query);
+    if (!response) {
+        return res.status(401).send("This lead doesn't exist");
+    }
+    return res.json(response);
+}
+
 // Create lead
 leadController.create = async(req, res) => {
     const emailTemp = req.body.email;
@@ -120,7 +130,7 @@ leadController.convertLead = async(req, res) => {
     });
 }
 
-// Convert Lead
+// Remove Lead
 leadController.remove = async(req, res) => {
     const {
         id

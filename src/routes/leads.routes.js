@@ -4,6 +4,7 @@ const leadController = require('../controllers/leads.controller');
 const helpers = require('../controllers/helpers');
 
 router.get('/get', leadController.getAll);
+router.get('/details/:id', leadController.getDetail)
 router.post('/get', leadController.get);
 router.post('/create', leadController.create);
 router.put('/update', leadController.update);
