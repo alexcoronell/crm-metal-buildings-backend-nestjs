@@ -91,6 +91,7 @@ leadController.update = async(req, res) => {
         fullname,
         email,
         alternativeEmail,
+        companyName,
         zipcode,
         state,
         city,
@@ -98,21 +99,24 @@ leadController.update = async(req, res) => {
         address,
         cellphone,
         phone,
-        status,
-        owner,
+        preferedMethodContact,
         source,
-        sourceUrl,
-        sourcePage,
-        sourceForm,
+        specifySource,
         contactTime,
-        lastIteration
+        aditionalInformation
     } = req.body;
-    const query = `UPDATE leads SET fullname = '${fullname}', email = '${email}', alternativeEmail = '${alternativeEmail}', zipcode = '${zipcode}', state = '${state}', city = '${city}', county = '${county}', address = '${address}', cellphone = '${cellphone}', phone = '${phone}', status = '${status}', owner = '${owner}', source = '${source}', sourceUrl = '${sourceUrl}', sourcePage = '${sourcePage}', sourceForm = '${sourceForm}', contactTime = '${contactTime}', lastIteration = '${lastIteration}' WHERE id = ${id}`
-    const response = await pool.query(query);
-    console.log('Lead updated')
-    return res.json({
-        'status': 'Lead updated'
-    });
+
+    const query = `UPDATE leads SET fullname = '${fullname}', email = '${email}', alternativeEmail = '${alternativeEmail}', companyName = '${companyName}', zipcode = '${zipcode}', state = '${state}', city = '${city}', county = '${county}', address = '${address}', cellphone = '${cellphone}', phone = '${phone}', preferedMethodContact = '${preferedMethodContact}', owner = '${owner}', source = '${source}', specifySource = '${specifySource}', contactTime = '${contactTime}', aditionalInformation = '${aditionalInformation}' WHERE id = ${id}`
+    try {
+        const response = await pool.query(query);
+        console.log('Lead updated')
+        return res.json({
+            'status': 'Lead updated'
+        });
+    } catch (e) {
+        console.log(e)
+        return res.status(401).send("Lead couldn't be updated");
+    }
 }
 
 // Convert Lead
