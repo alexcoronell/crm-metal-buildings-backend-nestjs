@@ -130,6 +130,24 @@ leadController.convertLead = async(req, res) => {
     });
 }
 
+leadController.changeStatus = async(req, res) => {
+    const {
+        id,
+        status
+    } = req.body;
+    const query = `UPDATE leads SET status = ${status} WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        console.log('Lead status updated');
+        return res.json({
+            'status': 'Lead status updated'
+        })
+    } catch (e) {
+        console.log(e);
+        return res.status(401).send('Lead status could not be updated');
+    }
+}
+
 // Remove Lead
 leadController.remove = async(req, res) => {
     const {

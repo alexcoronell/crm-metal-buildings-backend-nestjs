@@ -9,6 +9,7 @@ router.post('/get', leadController.get);
 router.post('/create', leadController.create);
 router.put('/update', leadController.update);
 router.put('/convert', leadController.convertLead);
+router.put('/changeStatus', leadController.changeStatus)
 router.put('/remove', leadController.remove);
 router.post('/zipcodeData', leadController.getZipcode);
 module.exports = router;
