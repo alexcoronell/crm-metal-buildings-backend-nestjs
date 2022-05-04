@@ -5,9 +5,14 @@ const leadController = {};
 
 // Get all leads
 leadController.getAll = async(req, res) => {
-    const query = 'SELECT l.id, l.fullname, l.email, l.alternativeEmail, l.zipcode, l.state, l.city, l.county, l.address, l.cellphone, l.phone, l.preferedMethodContact, l.status, l.source, l.specifySource, l.contactTime, l.aditionalInformation, l.isCustomer, l.createdOn, l.modifiedOn, l.owner, u2.name, u2.surname , l.createdBy, u.username FROM leads l INNER JOIN users u ON l.createdBy = u.id INNER JOIN users u2 ON l.owner = u2.id WHERE l.removed = 0';
-    const response = await pool.query(query);
-    res.json(response)
+    const query = 'SELECT l.id, l.fullname, l.email, l.alternativeEmail, l.zipcode, l.state, l.city, l.county, l.address, l.cellphone, l.phone, l.preferedMethodContact, l.status, l.source, l.specifySource, l.contactTime, l.aditionalInformation, l.isCustomer, l.createdOn, l.modifiedOn, l.owner, u2.name, u2.surname , l.createdBy, u.username FROM leads l INNER JOIN users u ON l.createdBy = u.id INNER JOIN users u2 ON l.owner = u2.id WHERE l.removed = 0 and l.isCustomer = 0';
+    try {
+        const response = await pool.query(query);
+        res.json(response)
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
 };
 
 // Get lead by id
@@ -36,7 +41,6 @@ leadController.getDetail = async(req, res) => {
 leadController.create = async(req, res) => {
     const emailTemp = req.body.email;
     const alternativeEmailTemp = req.body.alternativeEmail;
-    console.log(req.body);
     let queryValid = '';
     if (alternativeEmailTemp == '' || alternativeEmailTemp == null) {
         queryValid = `SELECT email, alternativeEmail FROM leads WHERE email = '${emailTemp}' OR alternativeEmail = '${emailTemp}'`;
@@ -44,7 +48,6 @@ leadController.create = async(req, res) => {
         queryValid = `SELECT email, alternativeEmail FROM leads WHERE email = '${emailTemp}' OR email = '${alternativeEmailTemp}' OR alternativeEmail = '${emailTemp}' OR alternativeEmail = '${alternativeEmailTemp}'`;
     }
     const valid = await pool.query(queryValid);
-    console.log(valid);
     if (valid.length > 0) {
         return res.status(401).send('This Email or Alternative Email is already registered');
     } else {
@@ -72,13 +75,12 @@ leadController.create = async(req, res) => {
         const query = `INSERT INTO leads SET ?`;
         try {
             const response = await pool.query(query, newLead);
-            console.log(response);
             console.log('Lead saved')
             return res.json({
                 'status': 'Lead saved'
             });
         } catch (e) {
-            console.log(e)
+            console.error(e)
             return res.status(401).send("Lead couldn't be saved");
         }
     };
@@ -114,7 +116,7 @@ leadController.update = async(req, res) => {
             'status': 'Lead updated'
         });
     } catch (e) {
-        console.log(e)
+        console.error(e)
         return res.status(401).send("Lead couldn't be updated");
     }
 }
@@ -135,7 +137,7 @@ leadController.convertLead = async(req, res) => {
             'status': 'Lead converted to customer'
         });
     } catch (e) {
-        console.log(e)
+        console.error(e)
         return res.status(401).send("Lead couldn't be converted to customer");
     }
 }
@@ -154,7 +156,7 @@ leadController.changeStatus = async(req, res) => {
             'status': 'Lead status updated'
         })
     } catch (e) {
-        console.log(e);
+        console.error(e);
         return res.status(401).send('Lead status could not be updated');
     }
 }
@@ -201,7 +203,7 @@ leadController.newNote = async(req, res) => {
             'status': 'New Note Saved'
         })
     } catch (e) {
-        console.log(e.error);
+        console.error(e.error);
         return res.status(401).send('Note not saved');
     }
 }
