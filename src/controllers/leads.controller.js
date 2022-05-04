@@ -126,13 +126,18 @@ leadController.convertLead = async(req, res) => {
     } = req.body;
     const date = new Date();
     const query = ` UPDATE leads SET isCustomer = 1  WHERE id = ${id}`;
-    const queryCreateCustomer = `INSERT INTO customers (id_lead) VALUES (${id})`;
-    const response = await pool.query(query);
-    const response2 = await pool.query(queryCreateCustomer);
-    console.log('Lead converted to customer');
-    return res.json({
-        'status': 'Lead converted to customer'
-    });
+    try {
+        const queryCreateCustomer = `INSERT INTO customers (id_lead) VALUES (${id})`;
+        const response = await pool.query(query);
+        const response2 = await pool.query(queryCreateCustomer);
+        console.log('Lead converted to customer');
+        return res.json({
+            'status': 'Lead converted to customer'
+        });
+    } catch (e) {
+        console.log(e)
+        return res.status(401).send("Lead couldn't be converted to customer");
+    }
 }
 
 // Change Status
