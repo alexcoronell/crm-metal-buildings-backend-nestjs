@@ -11,5 +11,6 @@ router.put('/update', leadController.update);
 router.put('/convert', leadController.convertLead);
 router.put('/changeStatus', leadController.changeStatus)
 router.put('/remove', leadController.remove);
+router.post('/newNote', leadController.newNote);
 router.post('/zipcodeData', leadController.getZipcode);
 module.exports = router;

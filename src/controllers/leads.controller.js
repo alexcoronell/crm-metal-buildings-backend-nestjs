@@ -153,7 +153,6 @@ leadController.remove = async(req, res) => {
     const {
         id
     } = req.body;
-    console.log(req.body);
     const query = `UPDATE leads SET removed = 1  WHERE id = ${id}`;
     //const response = await pool.query(query);
     console.log('Lead removed');
@@ -161,6 +160,26 @@ leadController.remove = async(req, res) => {
         'status': 'Lead removed'
     });
 };
+
+leadController.newNote = async(req, res) => {
+    const newNote = {
+        idLead,
+        title,
+        content
+    } = req.body;
+    console.log(req.body);
+    console.log(newNote)
+    const query = 'INSERT INTO leadCustomerNotes SET ?';
+    try {
+        const response = pool.query(query, newNote);
+        return res.json({
+            'status': 'New Note Saved'
+        })
+    } catch (e) {
+        console.log(e.error);
+        return res.status(401).send('Note not saved');
+    }
+}
 
 leadController.getZipcode = async(req, res) => {
     const zipcode = req.body.zipcode;
