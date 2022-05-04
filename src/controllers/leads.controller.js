@@ -166,7 +166,7 @@ leadController.getNotes = async(req, res) => {
     const {
         idLead
     } = req.params
-    const query = `SELECT * FROM leadCustomerNotes WHERE idLead = ${idLead}`;
+    const query = `SELECT * FROM leadCustomerNotes WHERE idLead = ${idLead} ORDER BY id DESC`;
     const response = await pool.query(query);
     return res.json(response);
 }
