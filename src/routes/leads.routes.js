@@ -13,6 +13,7 @@ router.put('/changeStatus', leadController.changeStatus)
 router.put('/remove', leadController.remove);
 router.get('/getNotes/:idLead', leadController.getNotes);
 router.post('/newNote', leadController.newNote);
+router.put('/updateNote', leadController.updateNote);
 router.delete('/removeNote/:id', leadController.removeNote);
 router.post('/zipcodeData', leadController.getZipcode);
 module.exports = router;

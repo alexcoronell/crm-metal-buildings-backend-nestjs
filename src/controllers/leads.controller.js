@@ -21,6 +21,7 @@ leadController.get = async(req, res) => {
     return res.json(response);
 };
 
+// get Detail
 leadController.getDetail = async(req, res) => {
     const id = req.params.id;
     const query = `SELECT * FROM leads WHERE id = ${id} and isCustomer = 0`
@@ -130,6 +131,7 @@ leadController.convertLead = async(req, res) => {
     });
 }
 
+// Change Status
 leadController.changeStatus = async(req, res) => {
     const {
         id,
@@ -183,8 +185,6 @@ leadController.newNote = async(req, res) => {
         title,
         content
     } = req.body;
-    console.log(req.body);
-    console.log(newNote)
     const query = 'INSERT INTO leadCustomerNotes SET ?';
     try {
         const response = await pool.query(query, newNote);
@@ -194,6 +194,26 @@ leadController.newNote = async(req, res) => {
     } catch (e) {
         console.log(e.error);
         return res.status(401).send('Note not saved');
+    }
+}
+
+// Update Note
+leadController.updateNote = async(req, res) => {
+    const {
+        id,
+        idLead,
+        title,
+        content
+    } = req.body
+    const query = `UPDATE leadCustomerNotes SET title = '${title}', content = '${content}' WHERE id = ${id}`;
+    try {
+        const response = pool.query(query);
+        return res.json({
+            'status': 'Note Updated'
+        })
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('The Note was not updated');
     }
 }
 
