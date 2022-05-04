@@ -161,6 +161,17 @@ leadController.remove = async(req, res) => {
     });
 };
 
+// Get Notes
+leadController.getNotes = async(req, res) => {
+    const {
+        idLead
+    } = req.params
+    const query = `SELECT * FROM leadCustomerNotes WHERE idLead = ${idLead}`;
+    const response = await pool.query(query);
+    return res.json(response);
+}
+
+// New Note
 leadController.newNote = async(req, res) => {
     const newNote = {
         idLead,
@@ -171,7 +182,7 @@ leadController.newNote = async(req, res) => {
     console.log(newNote)
     const query = 'INSERT INTO leadCustomerNotes SET ?';
     try {
-        const response = pool.query(query, newNote);
+        const response = await pool.query(query, newNote);
         return res.json({
             'status': 'New Note Saved'
         })
@@ -181,6 +192,24 @@ leadController.newNote = async(req, res) => {
     }
 }
 
+// Remove note
+leadController.removeNote = async(req, res) => {
+    const {
+        id
+    } = req.params;
+    const query = `DELETE FROM leadCustomerNotes WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        return res.json({
+            'status': 'Note removed'
+        })
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Note not removed');
+    }
+}
+
+//Get zipcode
 leadController.getZipcode = async(req, res) => {
     const zipcode = req.body.zipcode;
     const zipcodeData = await helpers.getZipcodeData(zipcode);
