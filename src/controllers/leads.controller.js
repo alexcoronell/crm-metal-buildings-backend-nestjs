@@ -135,7 +135,7 @@ leadController.changeStatus = async(req, res) => {
         id,
         status
     } = req.body;
-    const query = `UPDATE leads SET status = ${status} WHERE id = ${id}`;
+    const query = `UPDATE leads SET status = '${status}' WHERE id = ${id}`;
     try {
         const response = await pool.query(query);
         console.log('Lead status updated');
