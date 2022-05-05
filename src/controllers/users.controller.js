@@ -223,30 +223,35 @@ userController.login = async(req, res) => {
     } = req.body;
 
     const query = `SELECT * FROM users WHERE username = '${username}'`;
-    const userExist = await pool.query(query);
-    if (userExist.length == 0) {
-        return res.status(401).send("This username doesn't exist");
+    try {
+        const userExist = await pool.query(query);
+        if (userExist.length == 0) {
+            return res.status(401).send("This username doesn't exist");
+        }
+        if (userExist[0].removed) {
+            return res.status(401).send("This username doesn't exist");
+        }
+        if (!userExist[0].actived) {
+            return res.status(401).send("Not active user");
+        }
+        const savedPassword = userExist[0].password;
+        const valid = await helpers.matchPass(password, savedPassword);
+        if (valid) {
+            userExist[0].password = null;
+            const user = userExist[0];
+            token = await helpers.jwt(user.id);
+            console.log(user);
+            return res.status(200).send({
+                token,
+                user
+            });
+        } else {
+            return res.status(401).send("Wrong Password");
+        };
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There was a problem querying the information');
     }
-    if (userExist[0].removed) {
-        return res.status(401).send("This username doesn't exist");
-    }
-    if (!userExist[0].actived) {
-        return res.status(401).send("Not active user");
-    }
-    const savedPassword = userExist[0].password;
-    const valid = await helpers.matchPass(password, savedPassword);
-    if (valid) {
-        userExist[0].password = null;
-        const user = userExist[0];
-        token = await helpers.jwt(user.id);
-        console.log(user);
-        return res.status(200).send({
-            token,
-            user
-        });
-    } else {
-        return res.status(401).send("Wrong Password");
-    };
 };
 
 

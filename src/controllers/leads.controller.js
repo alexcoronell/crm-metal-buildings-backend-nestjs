@@ -169,6 +169,24 @@ leadController.changeStatus = async(req, res) => {
     }
 }
 
+leadController.changeOwner = async(req, res) => {
+    const {
+        id,
+        owner
+    } = req.body;
+    const query = `UPDATE leads SET owner = '${owner}' WHERE id = ${id}`;
+    try {
+        const response = pool.query(query);
+        console.log('Lead Owner updated')
+        return res.json({
+            'status': 'Lead owner updated'
+        })
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('Lead owner could not be updated');
+    }
+}
+
 // Remove Lead
 leadController.remove = async(req, res) => {
     const {
