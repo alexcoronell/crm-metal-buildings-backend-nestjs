@@ -96,6 +96,18 @@ leadController.create = async(req, res) => {
     };
 };
 
+// Get Max ID
+leadController.maxId = async(req, res) => {
+    const query = "SELECT MAX(id) AS id FROM leads";
+    try {
+        const response = pool.query(query);
+        return res.json(response[0]);
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // Update lead
 leadController.update = async(req, res) => {
     const {
