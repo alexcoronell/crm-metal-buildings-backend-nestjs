@@ -32,6 +32,34 @@ customerController.get = async(req, res) => {
     }
 }
 
+customerController.create = async(req, res) => {
+    //const lastIdLead = await leadController.maxId();
+    //console.log(lastIdLead)
+    let idLead = null
+    try {
+        leadController.create(req, res);
+        const lastIdLead = await leadController.maxId();
+        const convertQuery = `UPDATE `
+        const newCustomer = {
+            idLead: lastIdLead
+        }
+        const query = "INSERT INTO customers SET ?";
+        leadController.automaticConvertLead(lastIdLead);
+        try {
+            const response = pool.query(query, newCustomer);
+            console.log('Lead saved')
+            return res.json({
+                'status': 'Customer saved'
+            });
+        } catch (e) {
+            const query = `DELETE FROM leads WHERE id = ${idLead}`;
+        }
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Customer could not be saved');
+    }
+}
+
 customerController.update = async(req, res) => {
     leadController.update(req, res)
     console.log('Customer updated')

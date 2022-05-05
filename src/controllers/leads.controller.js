@@ -100,11 +100,23 @@ leadController.create = async(req, res) => {
 leadController.maxId = async(req, res) => {
     const query = "SELECT MAX(id) AS id FROM leads";
     try {
-        const response = pool.query(query);
-        return res.json(response[0]);
+        const response = await pool.query(query);
+        const idLead = response[0].id;
+        return idLead;
     } catch (e) {
         console.error(e);
         return res.status(401).send('There is a problem to show the information');
+    }
+}
+
+// Automatic Convert Lead
+leadController.automaticConvertLead = async(id) => {
+    const query = `UPDATE leads SET isCustomer = 1, status = 'Is A Customer'  WHERE id = ${id}`;
+    try {
+        const response = pool.query(query);
+    } catch (e) {
+        console.log(e.error);
+        return false;
     }
 }
 
@@ -147,7 +159,7 @@ leadController.convertLead = async(req, res) => {
         id
     } = req.body;
     const date = new Date();
-    const query = ` UPDATE leads SET isCustomer = 1, status = 'Converted in customer'  WHERE id = ${id}`;
+    const query = `UPDATE leads SET isCustomer = 1, status = 'Converted in customer'  WHERE id = ${id}`;
     try {
         const queryCreateCustomer = `INSERT INTO customers (idLead) VALUES (${id})`;
         const response = await pool.query(query);
