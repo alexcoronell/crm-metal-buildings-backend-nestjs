@@ -102,13 +102,12 @@ leadController.update = async(req, res) => {
         cellphone,
         phone,
         preferedMethodContact,
-        source,
         specifySource,
         contactTime,
         aditionalInformation
     } = req.body;
-
-    const query = `UPDATE leads SET fullname = '${fullname}', email = '${email}', alternativeEmail = '${alternativeEmail}', companyName = '${companyName}', zipcode = '${zipcode}', state = '${state}', city = '${city}', county = '${county}', address = '${address}', cellphone = '${cellphone}', phone = '${phone}', preferedMethodContact = '${preferedMethodContact}', owner = '${owner}', source = '${source}', specifySource = '${specifySource}', contactTime = '${contactTime}', aditionalInformation = '${aditionalInformation}' WHERE id = ${id}`
+    console.log(req.body);
+    const query = `UPDATE leads SET fullname = '${fullname}', email = '${email}', alternativeEmail = '${alternativeEmail}', companyName = '${companyName}', zipcode = '${zipcode}', state = '${state}', city = '${city}', county = '${county}', address = '${address}', cellphone = '${cellphone}', phone = '${phone}', preferedMethodContact = '${preferedMethodContact}', specifySource = '${specifySource}', contactTime = '${contactTime}', aditionalInformation = '${aditionalInformation}' WHERE id = ${id}`
     try {
         const response = await pool.query(query);
         console.log('Lead updated')
