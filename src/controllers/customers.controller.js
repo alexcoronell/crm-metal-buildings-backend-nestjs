@@ -19,13 +19,17 @@ customerController.get = async(req, res) => {
     const id = req.body.id;
     console.log(id);
     const query = `SELECT * from customers c INNER JOIN leads l ON c.idLead = l.id WHERE c.id = ${id}`;
-    console.log(query);
-    const response = await pool.query(query);
-    console.log(response);
-    if (!response) {
-        return res.status(401).send("This lead doesn't exist");
+    try {
+        const response = await pool.query(query);
+        console.log(response);
+        if (!response) {
+            return res.status(401).send("This lead doesn't exist");
+        }
+        res.json(response);
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
     }
-    res.json(response);
 }
 
 customerController.update = async(req, res) => {
