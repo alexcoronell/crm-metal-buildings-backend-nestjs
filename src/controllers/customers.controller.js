@@ -5,7 +5,7 @@ const helpers = require('./helpers');
 const customerController = {};
 
 customerController.getAll = async(req, res) => {
-    const query = `SELECT * from customers c LEFT JOIN leads l ON c.id_lead = l.id`;
+    const query = `SELECT * from customers c LEFT JOIN leads l ON c.idLead = l.id`;
     const response = await pool.query(query);
     res.json(response);
 }
@@ -13,7 +13,7 @@ customerController.getAll = async(req, res) => {
 customerController.get = async(req, res) => {
     const id = req.body.id;
     console.log(id);
-    const query = `SELECT * from customers c INNER JOIN leads l ON c.id_lead = l.id WHERE c.id = ${id}`;
+    const query = `SELECT * from customers c INNER JOIN leads l ON c.idLead = l.id WHERE c.id = ${id}`;
     console.log(query);
     const response = await pool.query(query);
     console.log(response);
