@@ -135,7 +135,7 @@ leadController.convertLead = async(req, res) => {
         id
     } = req.body;
     const date = new Date();
-    const query = ` UPDATE leads SET isCustomer = 1  WHERE id = ${id}`;
+    const query = ` UPDATE leads SET isCustomer = 1, status = 'Converted in customer'  WHERE id = ${id}`;
     try {
         const queryCreateCustomer = `INSERT INTO customers (id_lead) VALUES (${id})`;
         const response = await pool.query(query);
