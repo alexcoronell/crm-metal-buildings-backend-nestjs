@@ -19,22 +19,32 @@ leadController.getAll = async(req, res) => {
 leadController.get = async(req, res) => {
     const id = req.body.id;
     const query = `SELECT * FROM leads WHERE id = ${id} and isCustomer = 0`
-    const response = await pool.query(query);
-    if (!response) {
-        return res.status(401).send("This lead doesn't exist");
+    try {
+        const response = await pool.query(query);
+        if (!response) {
+            return res.status(401).send("This lead doesn't exist");
+        }
+        return res.json(response);
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
     }
-    return res.json(response);
 };
 
 // get Detail
 leadController.getDetail = async(req, res) => {
     const id = req.params.id;
     const query = `SELECT * FROM leads WHERE id = ${id} and isCustomer = 0`
-    const response = await pool.query(query);
-    if (!response) {
-        return res.status(401).send("This lead doesn't exist");
+    try {
+        const response = await pool.query(query);
+        if (!response) {
+            return res.status(401).send("This lead doesn't exist");
+        }
+        return res.json(response[0]);
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
     }
-    return res.json(response[0]);
 }
 
 // Create lead
@@ -106,7 +116,6 @@ leadController.update = async(req, res) => {
         contactTime,
         aditionalInformation
     } = req.body;
-    console.log(req.body);
     const query = `UPDATE leads SET fullname = '${fullname}', email = '${email}', alternativeEmail = '${alternativeEmail}', companyName = '${companyName}', zipcode = '${zipcode}', state = '${state}', city = '${city}', county = '${county}', address = '${address}', cellphone = '${cellphone}', phone = '${phone}', preferedMethodContact = '${preferedMethodContact}', specifySource = '${specifySource}', contactTime = '${contactTime}', aditionalInformation = '${aditionalInformation}' WHERE id = ${id}`
     try {
         const response = await pool.query(query);

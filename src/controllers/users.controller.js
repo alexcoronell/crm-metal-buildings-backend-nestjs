@@ -6,49 +6,78 @@ const userController = {};
 // Get all users
 userController.getAll = async(req, res) => {
     const query = 'SELECT * FROM users';
-    const response = await pool.query(query);
-    res.json(response)
+    try {
+        const response = await pool.query(query);
+        res.json(response)
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
 };
 
 // Get Basic Data Users for select
 userController.getBasicData = async(req, res) => {
     const query = 'SELECT id, username, name, surname FROM users WHERE removed = 0 AND actived = 1';
-    const response = await pool.query(query);
-    res.json(response)
+    try {
+        const response = await pool.query(query);
+        res.json(response)
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
 }
 
 // Get Created By User
 userController.getCreatedBy = async(req, res) => {
         const id = req.body.id;
-        console.log(id)
         const query = `SELECT  id, username, name, surname FROM users WHERE id = ${id}`;
-        const response = await pool.query(query);
-        return res.json(response[0])
+        try {
+            const response = await pool.query(query);
+            return res.json(response[0])
+        } catch (e) {
+            console.error(e);
+            return res.status(401).send('There is a problem to show the information');
+        }
     }
     // Get Owner User
 userController.getOwner = async(req, res) => {
     const id = req.body.id;
     const query = `SELECT  id, username, name, surname FROM users WHERE id = ${id}`;
-    const response = await pool.query(query);
-    return res.json(response[0])
+    try {
+        const response = await pool.query(query);
+        return res.json(response[0])
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
 }
 
 // Get users no removed
 userController.getActives = async(req, res) => {
     const query = 'SELECT * FROM users WHERE removed = 0';
-    const response = await pool.query(query);
-    res.json(response)
+    try {
+        const response = await pool.query(query);
+        res.json(response)
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
 }
 
 // Get user by id
 userController.get = async(req, res) => {
     const id = req.body.id;
     const query = `SELECT * FROM users WHERE id = ${id}`
-    const response = await pool.query(query);
-    if (!response) {
-        return res.status(401).send("This user doesn't exist");
+    try {
+        const response = await pool.query(query);
+        if (!response) {
+            return res.status(401).send("This user doesn't exist");
+        }
+        return res.json(response);
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
     }
-    return res.json(response);
 };
 
 // Create user
@@ -79,11 +108,16 @@ userController.create = async(req, res) => {
             superuser
         }
         const query = 'INSERT INTO users SET ?';
-        const response = await pool.query(query, newUser);
-        console.log('User saved')
-        return res.json({
-            'status': 'User saved'
-        });
+        try {
+            const response = await pool.query(query, newUser);
+            console.log('User saved')
+            return res.json({
+                'status': 'User saved'
+            })
+        } catch (e) {
+            console.error(e);
+            return res.status(401).send('User could not be saved');
+        }
     };
 };
 
@@ -101,11 +135,16 @@ userController.update = async(req, res) => {
         superuser
     } = req.body;
     const query = `UPDATE users SET name = '${name}', surname = '${surname}', department = '${department}', position = '${position}', email = '${email}', superuser = ${superuser} WHERE id = ${id}`;
-    const response = await pool.query(query);
-    console.log('User updated')
-    return res.json({
-        'status': 'User updated'
-    });
+    try {
+        const response = await pool.query(query);
+        console.log('User updated')
+        return res.json({
+            'status': 'User updated'
+        });
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('User could not be updated');
+    }
 }
 
 // Change password
@@ -116,44 +155,64 @@ userController.updatePassword = async(req, res) => {
     } = req.body;
     const newPassword = await helpers.encryptPass(password);
     const query = `UPDATE users SET password = '${newPassword}' WHERE id = ${id}`;
-    const response = await pool.query(query);
-    console.log('Password updated')
-    return res.json({
-        'status': 'Password updated'
-    });
+    try {
+        const response = await pool.query(query);
+        console.log('Password updated')
+        return res.json({
+            'status': 'Password updated'
+        });
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('Password could not be updated');
+    }
 }
 
 // Unactive user
 userController.deactivate = async(req, res) => {
     const id = req.body.id;
     const query = `UPDATE users SET actived = 0 WHERE id = ${id}`;
-    const response = await pool.query(query);
-    console.log('User deactivated')
-    return res.json({
-        'status': 'User deactivated'
-    });
+    try {
+        const response = await pool.query(query);
+        console.log('User deactivated')
+        return res.json({
+            'status': 'User deactivated'
+        });
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('User could not be deactivated');
+    }
 }
 
 // Unactive user
 userController.activate = async(req, res) => {
     const id = req.body.id;
     const query = `UPDATE users SET actived = 1 WHERE id = ${id}`;
-    const response = await pool.query(query);
-    console.log('User activated')
-    return res.json({
-        'status': 'User activated'
-    });
+    try {
+        const response = await pool.query(query);
+        console.log('User activated')
+        return res.json({
+            'status': 'User activated'
+        });
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('User could not be activated');
+    }
 }
 
 // Remove user
 userController.remove = async(req, res) => {
     const id = req.body.id;
     const query = `UPDATE users SET removed = 1 WHERE id = ${id}`;
-    const response = await pool.query(query);
-    console.log('User removed')
-    return res.json({
-        'status': 'User removed'
-    });
+    try {
+        const response = await pool.query(query);
+        console.log('User removed')
+        return res.json({
+            'status': 'User removed'
+        });
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('User could not be removed');
+    }
 }
 
 // Login
@@ -176,7 +235,6 @@ userController.login = async(req, res) => {
     }
     const savedPassword = userExist[0].password;
     const valid = await helpers.matchPass(password, savedPassword);
-    console.log(valid)
     if (valid) {
         userExist[0].password = null;
         const user = userExist[0];
