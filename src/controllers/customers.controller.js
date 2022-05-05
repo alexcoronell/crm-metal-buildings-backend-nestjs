@@ -15,10 +15,11 @@ customerController.getAll = async(req, res) => {
     }
 }
 
+// Get Customer
 customerController.get = async(req, res) => {
     const id = req.body.id;
     console.log(id);
-    const query = `SELECT * from customers c INNER JOIN leads l ON c.idLead = l.id WHERE c.id = ${id}`;
+    const query = `SELECT c.id, l.fullname, l.email, l.alternativeEmail, l.zipcode, l.state, l.city, l.county, l.address, l.cellphone, l.phone, l.preferedMethodContact, l.source, l.specifySource, l.contactTime, l.aditionalInformation, l.isCustomer, l.createdOn, l.modifiedOn, l.owner, l.createdBy, l.owner, c.statusCustomer FROM customers c LEFT JOIN leads l ON l.id = c.idLead WHERE l.removed = 0 AND l.isCustomer = 1 AND c.id = ${id}`;
     try {
         const response = await pool.query(query);
         console.log(response);
@@ -32,9 +33,8 @@ customerController.get = async(req, res) => {
     }
 }
 
+// Create Customer
 customerController.create = async(req, res) => {
-    //const lastIdLead = await leadController.maxId();
-    //console.log(lastIdLead)
     let idLead = null
     try {
         leadController.create(req, res);
