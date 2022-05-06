@@ -60,12 +60,21 @@ customerController.create = async(req, res) => {
     }
 }
 
+// Update
 customerController.update = async(req, res) => {
-    leadController.update(req, res)
-    console.log('Customer updated')
-    return res.json({
-        'status': 'Customer updated'
-    });
+    const idLead = req.body.idLead;
+    let lead = req.body;
+    lead.id = idLead;
+    try {
+        leadController.update(lead)
+        console.log('Customer updated')
+        return res.json({
+            'status': 'Customer updated'
+        });
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Customer could not be updated');
+    }
 }
 
 customerController.remove = async(req, res) => {
