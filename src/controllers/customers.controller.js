@@ -74,15 +74,34 @@ customerController.update = async(req, res) => {
     }
 }
 
+// Remove Customer
 customerController.remove = async(req, res) => {
     const {
         id,
         idLead
     } = req.body;
     const query = `UPDATE customers SET removed = 1 WHERE id = ${id}`;
-    const response = await pool.query(query);
     const queryRemoveLead = `UPDATE leads SET removed = 1 WHERE id = ${idLead}`
-    const response2 = await pool.query(queryRemoveLead);
+    try {
+        const response = await pool.query(query);
+        try {
+            const response2 = await pool.query(queryRemoveLead);
+            return res.json({
+                'status': 'Customer/Lead removed'
+            })
+        } catch (e) {
+            const queryUndo = `UPDATE customers SET removed = 0 WHERE id = ${id}`;
+            console.error(e.error);
+            return res.status(401).send('Customer could not be removed');
+        }
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Customer could not be removed');
+    }
+
+
+
+
     console.log(queryRemoveLead)
     console.log('Customer removed');
     return res.json({
