@@ -5,6 +5,7 @@ const helpers = require('../controllers/helpers');
 
 router.get('/get', quoteController.getAll);
 router.post('/get', quoteController.get);
+router.get('/details/:id', quoteController.getDetail);
 router.post('/create', quoteController.create);
 router.put('/update', quoteController.update);
 router.put('/remove', quoteController.remove);
