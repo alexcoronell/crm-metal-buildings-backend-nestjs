@@ -37,7 +37,7 @@ customerController.get = async(req, res) => {
 // get Detail
 customerController.getDetail = async(req, res) => {
     const id = req.params.id;
-    const query = `SELECT * FROM customers c LEFT JOIN leads l ON l.id = c.idLead WHERE c.id = ${id}`
+    const query = `SELECT c.id, c.idLead, l.fullname, l.email, l.alternativeEmail, l.zipcode, l.state, l.city, l.county, l.address, l.cellphone, l.phone, l.preferedMethodContact, l.source, l.specifySource, l.contactTime, l.aditionalInformation, l.isCustomer, l.createdOn, l.modifiedOn, l.owner, l.createdBy, l.owner, c.statusCustomer FROM customers c LEFT JOIN leads l ON l.id = c.idLead WHERE c.id = ${id}`
     try {
         const response = await pool.query(query);
         if (!response) {
@@ -88,6 +88,26 @@ customerController.update = async(req, res) => {
     } catch (e) {
         console.error(e.error);
         return res.status(401).send('Customer could not be updated');
+    }
+}
+
+// Change Status
+customerController.changeStatus = async(req, res) => {
+    console.log(req.body)
+    const {
+        id,
+        statusCustomer
+    } = req.body;
+    const query = `UPDATE customers SET statusCustomer = '${statusCustomer}' WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        console.log('Customer status updated');
+        return res.json({
+            'status': 'Customer status updated'
+        })
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('Customer status could not be updated');
     }
 }
 

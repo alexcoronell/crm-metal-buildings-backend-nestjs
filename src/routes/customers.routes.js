@@ -8,6 +8,7 @@ router.get('/details/:id', customerController.getDetail);
 router.post('/get', customerController.get);
 router.post('/create', customerController.create);
 router.put('/update', customerController.update);
+router.put('/changeStatus', customerController.changeStatus);
 router.put('/remove', customerController.remove);
 
 module.exports = router;
