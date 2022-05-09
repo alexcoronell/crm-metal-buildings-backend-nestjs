@@ -62,11 +62,8 @@ customerController.create = async(req, res) => {
 
 // Update
 customerController.update = async(req, res) => {
-    const idLead = req.body.idLead;
-    let lead = req.body;
-    lead.id = idLead;
     try {
-        leadController.update(lead)
+        leadController.updateCustomer(req)
         console.log('Customer updated')
         return res.json({
             'status': 'Customer updated'

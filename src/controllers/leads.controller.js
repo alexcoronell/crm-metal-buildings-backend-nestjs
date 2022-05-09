@@ -153,6 +153,38 @@ leadController.update = async(req, res) => {
     }
 }
 
+// Update Lead / Customer
+leadController.updateCustomer = async(req, res) => {
+    const {
+        id,
+        idLead,
+        fullname,
+        email,
+        alternativeEmail,
+        companyName,
+        zipcode,
+        state,
+        city,
+        county,
+        address,
+        cellphone,
+        phone,
+        preferedMethodContact,
+        specifySource,
+        contactTime,
+        aditionalInformation
+    } = req.body;
+    const query = `UPDATE leads SET fullname = '${fullname}', email = '${email}', alternativeEmail = '${alternativeEmail}', companyName = '${companyName}', zipcode = '${zipcode}', state = '${state}', city = '${city}', county = '${county}', address = '${address}', cellphone = '${cellphone}', phone = '${phone}', preferedMethodContact = '${preferedMethodContact}', specifySource = '${specifySource}', contactTime = '${contactTime}', aditionalInformation = '${aditionalInformation}' WHERE id = ${idLead}`
+    try {
+        const response = await pool.query(query);
+        console.log('Lead/Customer updated')
+        return res;
+    } catch (e) {
+        console.error(e)
+        return res.status(401).send("Lead/Customer couldn't be updated");
+    }
+}
+
 // Convert Lead
 leadController.convertLead = async(req, res) => {
     const {
