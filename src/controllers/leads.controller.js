@@ -18,7 +18,7 @@ leadController.getAll = async(req, res) => {
 // Get lead by id
 leadController.get = async(req, res) => {
     const id = req.body.id;
-    const query = `SELECT * FROM leads WHERE id = ${id} and isCustomer = 0`
+    const query = `SELECT * FROM leads WHERE id = ${id}`
     try {
         const response = await pool.query(query);
         if (!response) {
@@ -225,6 +225,8 @@ leadController.changeStatus = async(req, res) => {
     }
 }
 
+
+// Change Owner
 leadController.changeOwner = async(req, res) => {
     const {
         id,
