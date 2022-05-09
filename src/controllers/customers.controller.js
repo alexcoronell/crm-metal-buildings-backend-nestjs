@@ -4,6 +4,7 @@ const helpers = require('./helpers');
 
 const customerController = {};
 
+// Get All customers
 customerController.getAll = async(req, res) => {
     const query = `SELECT c.id, c.idLead, l.fullname, l.email, l.alternativeEmail, l.zipcode, l.state, l.city, l.county, l.address, l.cellphone, l.phone, l.preferedMethodContact, l.status, l.source, l.specifySource, l.contactTime, l.aditionalInformation, l.isCustomer, l.createdOn, l.modifiedOn, l.owner, u2.name, u2.surname , l.createdBy, u.username FROM customers c LEFT JOIN leads l ON l.id = c.idLead INNER JOIN users u ON l.createdBy = u.id INNER JOIN users u2 ON l.owner = u2.id WHERE l.removed = 0 and l.isCustomer = 1`;
     try {
@@ -91,6 +92,7 @@ customerController.remove = async(req, res) => {
             })
         } catch (e) {
             const queryUndo = `UPDATE customers SET removed = 0 WHERE id = ${id}`;
+            const response3 = await pool.query(queryUndo);
             console.error(e.error);
             return res.status(401).send('Customer could not be removed');
         }
@@ -98,15 +100,6 @@ customerController.remove = async(req, res) => {
         console.error(e.error);
         return res.status(401).send('Customer could not be removed');
     }
-
-
-
-
-    console.log(queryRemoveLead)
-    console.log('Customer removed');
-    return res.json({
-        'status': 'Customer removed'
-    });
 }
 
 module.exports = customerController;
