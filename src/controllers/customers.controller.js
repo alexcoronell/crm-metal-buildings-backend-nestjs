@@ -34,6 +34,22 @@ customerController.get = async(req, res) => {
     }
 }
 
+// get Detail
+customerController.getDetail = async(req, res) => {
+    const id = req.params.id;
+    const query = `SELECT * FROM customers c LEFT JOIN leads l ON l.id = c.idLead WHERE c.id = ${id}`
+    try {
+        const response = await pool.query(query);
+        if (!response) {
+            return res.status(401).send("This lead doesn't exist");
+        }
+        return res.json(response[0]);
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // Create Customer
 customerController.create = async(req, res) => {
     let idLead = null
