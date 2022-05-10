@@ -6,6 +6,7 @@ const helpers = require('../controllers/helpers');
 router.get('/get', leadController.getAll);
 router.get('/details/:id', leadController.getDetail)
 router.post('/get', leadController.get);
+router.post('/getIdByEmail', leadController.getIdByEmail);
 router.post('/create', leadController.create);
 router.put('/update', leadController.update);
 router.put('/convert', leadController.convertLead);

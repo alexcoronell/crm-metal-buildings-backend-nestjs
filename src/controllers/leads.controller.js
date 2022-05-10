@@ -31,6 +31,24 @@ leadController.get = async(req, res) => {
     }
 };
 
+// Get id by email
+leadController.getIdByEmail = async(req, res) => {
+    console.log(req.body);
+    const email = req.body.email;
+    const query = `SELECT id FROM leads WHERE email = '${email}'`;
+    try {
+        const response = await pool.query(query);
+        if (!response) {
+            return res.json(200).send(false);
+        } else {
+            return res.json(response[0])
+        }
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // get Detail
 leadController.getDetail = async(req, res) => {
     const id = req.params.id;
@@ -86,6 +104,7 @@ leadController.create = async(req, res) => {
         try {
             const response = await pool.query(query, newLead);
             console.log('Lead saved')
+            console.log(response);
             return res.json({
                 'status': 'Lead saved'
             });
@@ -333,7 +352,7 @@ leadController.removeNote = async(req, res) => {
 leadController.getZipcode = async(req, res) => {
     const zipcode = req.body.zipcode;
     const zipcodeData = await helpers.getZipcodeData(zipcode);
-    if (helpers.isEmptyObject(zipcodeData)) return res.status(401).send(false)
+    if (helpers.isEmptyObject(zipcodeData)) return res.status(401).send(false);
     return res.json(zipcodeData);
 }
 
