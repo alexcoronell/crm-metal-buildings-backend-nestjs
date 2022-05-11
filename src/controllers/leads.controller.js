@@ -103,10 +103,15 @@ leadController.create = async(req, res) => {
         const query = `INSERT INTO leads SET ?`;
         try {
             const response = await pool.query(query, newLead);
+            /* const {
+                id
+            } = response.rows; */
             console.log('Lead saved')
             console.log(response);
+            const id = response.insertId
             return res.json({
-                'status': 'Lead saved'
+                'status': 'Lead saved',
+                'id': id
             });
         } catch (e) {
             console.error(e)
