@@ -44,11 +44,44 @@ quotesController.getDetail = async(req, res) => {
 // Create Quote
 quotesController.create = async(req, res) => {
     const newQuote = {
+        idLead,
         quoteName,
         idCustomer,
         subTotal,
         downPayment,
-        grandTotal
+        grandTotal,
+        width,
+        length,
+        height,
+        roofType,
+        anchors,
+        drawings,
+        frameGauge,
+        certification,
+        certificationType,
+        roofGauge,
+        roofPitch,
+        extraBraces,
+        extraBow,
+        wallPanelGauge,
+        panelDirection,
+        wainscoate,
+        leftSide,
+        rightSide,
+        coloredScrews,
+        frontEnd,
+        backEnd,
+        extraEnd,
+        entryDoor,
+        windows,
+        frameOut,
+        overheadDoor,
+        extraPanels,
+        buildOverFee,
+        insulation,
+        degreeCorners,
+        delivery,
+        instalation
     } = req.body;
     const query = `INSERT INTO quotes SET ?`;
     try {
@@ -71,8 +104,41 @@ quotesController.update = async(req, res) => {
         subTotal,
         downPayment,
         grandTotal,
+        width,
+        length,
+        height,
+        roofType,
+        anchors,
+        drawings,
+        frameGauge,
+        certification,
+        certificationType,
+        roofGauge,
+        roofPitch,
+        extraBraces,
+        extraBow,
+        wallPanelGauge,
+        panelDirection,
+        wainscoate,
+        leftSide,
+        rightSide,
+        coloredScrews,
+        frontEnd,
+        backEnd,
+        extraEnd,
+        entryDoor,
+        windows,
+        frameOut,
+        overheadDoor,
+        extraPanels,
+        buildOverFee,
+        insulation,
+        degreeCorners,
+        delivery,
+        instalation
     } = req.body;
-    const query = `UPDATE quotes SET quoteName = ${quoteName}, subTotal = ${subTotal}, downPayment = ${downPayment}, grandTotal = ${grandTotal} WHERE id = ${id}`;
+    const query = `UPDATE quotes SET quoteName = ${quoteName}, subTotal = ${subTotal}, downPayment = ${downPayment}, grandTotal = ${grandTotal}, width = ${width},
+    length = '${length}', height = '${height}', roofType = '${roofType}', anchors = '${anchors}', drawings = '${drawings}', frameGauge = '${frameGauge}', certification = ${certification}, certificationType = '${certificationType}', roofGauge '${roofGauge}', roofPitch = '${roofPitch}', extraBraces = '${extraBraces}', extraBow = '${extraBow}', wallPanelGauge = '${wallPanelGauge}', panelDirection = '${panelDirection}', wainscoate = '${wainscoate}', leftSide = '${leftSide}', rightSide = '${rightSide}', coloredScrews = ${coloredScrews}, frontEnd = '${frontEnd}', backEnd = '${backEnd}', extraEnd = '${extraEnd}', entryDoor = '${entryDoor}', windows = '${windows}', frameOut = '${frameOut}', overheadDoor = '${overheadDoor}', extraPanels = '${extraPanels}', buildOverFee = '${buildOverFee}', insulation = '${insulation}', degreeCorners = '${degreeCorners}', delivery = ${delivery}, instalation = ${instalation}  WHERE id = ${id}`;
     try {
         const response = await pool.query(query);
         console.log('Quote updated')
