@@ -21,10 +21,7 @@ leadController.get = async(req, res) => {
     const query = `SELECT * FROM leads WHERE id = ${id}`
     try {
         const response = await pool.query(query);
-        if (!response) {
-            return res.status(401).send("This lead doesn't exist");
-        }
-        return res.json(response);
+        return res.json(response[0]);
     } catch (e) {
         console.error(e);
         return res.status(401).send('There is a problem to show the information');
