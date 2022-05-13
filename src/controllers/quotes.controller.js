@@ -221,4 +221,69 @@ quotesController.remove = async(req, res) => {
     }
 }
 
+// Get Entry Doors
+quotesController.getEntryDoors = async(req, res) => {
+    const idQuote = req.body.id;
+    const query = `SELECT * FROM quoteEntryDoors WHERE idQuote = ${idQuote}`
+    try {
+        const response = await pool.query(query);
+        res.json(response);
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
+// Get Windows
+quotesController.getWindows = async(req, res) => {
+    const idQuote = req.body.id;
+    const query = `SELECT * FROM quoteWindows WHERE idQuote = ${idQuote}`
+    try {
+        const response = await pool.query(query);
+        res.json(response);
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
+// Get Frame Out
+quotesController.getFrameOuts = async(req, res) => {
+    const idQuote = req.body.id;
+    const query = `SELECT * FROM quoteFrameOuts WHERE idQuote = ${idQuote}`
+    try {
+        const response = await pool.query(query);
+        res.json(response);
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
+// Get Overhead Doors
+quotesController.getOverheadDoors = async(req, res) => {
+    const idQuote = req.body.id;
+    const query = `SELECT * FROM quoteOverheadDoors WHERE idQuote = ${idQuote}`
+    try {
+        const response = await pool.query(query);
+        res.json(response);
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
+// Get Extra Panels
+quotesController.getExtraPanels = async(req, res) => {
+    const idQuote = req.body.id;
+    const query = `SELECT * FROM quoteExtraPanels WHERE idQuote = ${idQuote}`
+    try {
+        const response = await pool.query(query);
+        res.json(response);
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 module.exports = quotesController;

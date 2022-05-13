@@ -9,5 +9,10 @@ router.get('/details/:id', quoteController.getDetail);
 router.post('/create', quoteController.create);
 router.put('/update', quoteController.update);
 router.put('/remove', quoteController.remove);
+router.post('/getEntryDoors', quoteController.getEntryDoors);
+router.post('/getWindows', quoteController.getWindows);
+router.post('/getFrameOuts', quoteController.getFrameOuts);
+router.post('/getOverheadDoors', quoteController.getOverheadDoors);
+router.post('/getExtraPanels', quoteController.getExtraPanels);
 
 module.exports = router;
