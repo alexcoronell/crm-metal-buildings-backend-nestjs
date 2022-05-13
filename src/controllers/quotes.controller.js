@@ -21,7 +21,7 @@ quotesController.get = async(req, res) => {
     const query = `SELECT * from quotes WHERE removed = 0 AND id = ${id}`;
     try {
         const response = await pool.query(query);
-        res.json(response);
+        res.json(response[0]);
     } catch (e) {
         console.error(e.error);
         return res.status(401).send('There is a problem to show the information');
@@ -34,7 +34,7 @@ quotesController.getDetail = async(req, res) => {
     const query = `SELECT * from quotes WHERE removed = 0 AND id = ${id}`;
     try {
         const response = await pool.query(query);
-        res.json(response);
+        res.json(response[0]);
     } catch (e) {
         console.error(e.error);
         return res.status(401).send('There is a problem to show the information');
