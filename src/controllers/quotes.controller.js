@@ -288,7 +288,7 @@ quotesController.getExtraPanels = async(req, res) => {
 
 // Get All Tasks
 quotesController.getAllTasks = async(req, res) => {
-    const query = 'SELECT * FROM quoteTasks';
+    const query = 'SELECT * FROM quoteTasks ORDER BY id DESC';
     try {
         const response = await pool.query(query);
         res.json(response);
@@ -316,6 +316,22 @@ quotesController.createTask = async(req, res) => {
     } catch (e) {
         console.error(e.error);
         return res.status(401).send('The task could not be saved');
+    }
+}
+
+// Done Task
+quotesController.doneTask = async(req, res) => {
+    const id = req.body.id;
+    const query = `UPDATE quoteTasks SET ready = 1 WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        console.log('Done task')
+        return res.json({
+            'status': 'Done task'
+        })
+    } catch (e) {
+        console.error(e.error)
+        return res.status(401).send('The task could not be updated');
     }
 }
 

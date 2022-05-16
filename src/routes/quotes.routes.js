@@ -17,5 +17,6 @@ router.post('/getExtraPanels', quoteController.getExtraPanels);
 
 router.get('/getAllTasks', quoteController.getAllTasks);
 router.post('/createTask', quoteController.createTask);
+router.put('/doneTask', quoteController.doneTask);
 
 module.exports = router;
