@@ -286,4 +286,24 @@ quotesController.getExtraPanels = async(req, res) => {
     }
 }
 
+quotesController.createTask = async(req, res) => {
+    const newTask = {
+        idLead,
+        assignedDate,
+        title,
+        description
+    } = req.body;
+
+    const query = 'INSERT INTO quoteTasks SET ?';
+    try {
+        const response = await pool.query(query, newTask);
+        return res.json({
+            'status': 'Task saved'
+        })
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('The task could not be saved');
+    }
+}
+
 module.exports = quotesController;
