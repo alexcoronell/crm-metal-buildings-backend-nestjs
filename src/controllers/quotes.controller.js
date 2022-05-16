@@ -286,6 +286,19 @@ quotesController.getExtraPanels = async(req, res) => {
     }
 }
 
+// Get All Tasks
+quotesController.getAllTasks = async(req, res) => {
+    const query = 'SELECT * FROM quoteTasks';
+    try {
+        const response = await pool.query(query);
+        res.json(response);
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
+// Create task
 quotesController.createTask = async(req, res) => {
     const newTask = {
         idLead,

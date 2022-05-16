@@ -15,6 +15,7 @@ router.post('/getFrameOuts', quoteController.getFrameOuts);
 router.post('/getOverheadDoors', quoteController.getOverheadDoors);
 router.post('/getExtraPanels', quoteController.getExtraPanels);
 
+router.get('/getAllTasks', quoteController.getAllTasks);
 router.post('/createTask', quoteController.createTask);
 
 module.exports = router;
