@@ -10,10 +10,15 @@ router.post('/create', quoteController.create);
 router.put('/update', quoteController.update);
 router.put('/remove', quoteController.remove);
 router.post('/getEntryDoors', quoteController.getEntryDoors);
+router.delete('/removeEntryDoor/:id', quoteController.removeEntryDoor);
 router.post('/getWindows', quoteController.getWindows);
+router.delete('/removeWindow/:id', quoteController.removeWindow);
 router.post('/getFrameOuts', quoteController.getFrameOuts);
+router.delete('/removeFrameOut/:id', quoteController.removeFrameOut);
 router.post('/getOverheadDoors', quoteController.getOverheadDoors);
+router.delete('/removeOverheadDoor/:id', quoteController.removeOverheadDoor);
 router.post('/getExtraPanels', quoteController.getExtraPanels);
+router.delete('/removeExtraPanel/:id', quoteController.removeExtraPanel);
 
 router.get('/getAllTasks', quoteController.getAllTasks);
 router.post('/getTask', quoteController.getTask);

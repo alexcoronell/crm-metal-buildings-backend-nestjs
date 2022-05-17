@@ -234,6 +234,24 @@ quotesController.getEntryDoors = async(req, res) => {
     }
 }
 
+// Remove Entry Door
+quotesController.removeEntryDoor = async(req, res) => {
+    const {
+        id
+    } = req.params;
+    const query = `DELETE FROM quoteEntryDoors WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        console.log('Entry Door removed')
+        res.json({
+            'status': 'Entry Door removed'
+        });
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Entry Door could not be removed');
+    }
+}
+
 // Get Windows
 quotesController.getWindows = async(req, res) => {
     const idQuote = req.body.id;
@@ -244,6 +262,24 @@ quotesController.getWindows = async(req, res) => {
     } catch (e) {
         console.error(e.error);
         return res.status(401).send('There is a problem to show the information');
+    }
+}
+
+// Remove Window
+quotesController.removeWindow = async(req, res) => {
+    const {
+        id
+    } = req.params;
+    const query = `DELETE FROM quoteWindows WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        console.log('Window removed')
+        res.json({
+            'status': 'Window removed'
+        });
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Window could not be removed');
     }
 }
 
@@ -260,6 +296,24 @@ quotesController.getFrameOuts = async(req, res) => {
     }
 }
 
+// Remove FrameOut
+quotesController.removeFrameOut = async(req, res) => {
+    const {
+        id
+    } = req.params;
+    const query = `DELETE FROM quoteFrameOuts WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        console.log('Frane Out removed')
+        res.json({
+            'status': 'Frane Out removed'
+        });
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Frane Out could not be removed');
+    }
+}
+
 // Get Overhead Doors
 quotesController.getOverheadDoors = async(req, res) => {
     const idQuote = req.body.id;
@@ -273,6 +327,24 @@ quotesController.getOverheadDoors = async(req, res) => {
     }
 }
 
+// Remove Window
+quotesController.removeOverheadDoor = async(req, res) => {
+    const {
+        id
+    } = req.params;
+    const query = `DELETE FROM quoteOverheadDoors WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        console.log('Overhead Door removed')
+        res.json({
+            'status': 'Overhead Door removed'
+        });
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Overhead Door could not be removed');
+    }
+}
+
 // Get Extra Panels
 quotesController.getExtraPanels = async(req, res) => {
     const idQuote = req.body.id;
@@ -283,6 +355,24 @@ quotesController.getExtraPanels = async(req, res) => {
     } catch (e) {
         console.error(e.error);
         return res.status(401).send('There is a problem to show the information');
+    }
+}
+
+// Remove Window
+quotesController.removeExtraPanel = async(req, res) => {
+    const {
+        id
+    } = req.params;
+    const query = `DELETE FROM quoteExtraPanels WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        console.log('Extra Panel removed')
+        res.json({
+            'status': 'Extra Panel removed'
+        });
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Extra Panel could not be removed');
     }
 }
 
