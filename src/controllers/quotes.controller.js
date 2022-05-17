@@ -354,6 +354,23 @@ quotesController.updateTask = async(req, res) => {
     }
 }
 
+quotesController.deleteTask = async(req, res) => {
+    const {
+        id
+    } = req.params;
+    const query = `DELETE FROM quoteTasks WHERE id = ${id}`;
+    try {
+        const responde = await pool.query(query);
+        console.log('Task removed');
+        return res.json({
+            'status': 'Task removed'
+        })
+    } catch (e) {
+        console.error(e)
+        return res.status(401).send('The task could not be removed');
+    }
+}
+
 // Done Task
 quotesController.doneTask = async(req, res) => {
     const id = req.body.id;
