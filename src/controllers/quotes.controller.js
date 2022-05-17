@@ -298,10 +298,23 @@ quotesController.getAllTasks = async(req, res) => {
     }
 }
 
+// Get Task
+quotesController.getTask = async(req, res) => {
+    const id = req.body.id;
+    const query = `SELECT * FROM quoteTasks WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        res.json(response[0]);
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // Create task
 quotesController.createTask = async(req, res) => {
     const newTask = {
-        idLead,
+        idQuote,
         assignedDate,
         title,
         description
@@ -316,6 +329,28 @@ quotesController.createTask = async(req, res) => {
     } catch (e) {
         console.error(e.error);
         return res.status(401).send('The task could not be saved');
+    }
+}
+
+// Update Task
+quotesController.updateTask = async(req, res) => {
+    const task = {
+        id,
+        idQuote,
+        assignedDate,
+        title,
+        description
+    } = req.body;
+    const query = `UPDATE quoteTasks SET assignedDate = '${assignedDate}', title = '${title}', description = '${description}'`;
+    try {
+        const response = await pool.query(query);
+        console.log('Task updated')
+        return res.json({
+            'status': 'Task updated'
+        })
+    } catch (e) {
+        console.error(e.error)
+        return res.status(401).send('The task could not be updated');
     }
 }
 
