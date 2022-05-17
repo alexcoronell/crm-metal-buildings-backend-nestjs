@@ -234,6 +234,24 @@ quotesController.getEntryDoors = async(req, res) => {
     }
 }
 
+// Update Entry Door
+quotesController.updateEntryDoor = async(req, res) => {
+    const {
+        id,
+        quantity
+    } = req.body;
+    const query = `UPDATE quoteEntryDoors SET quantity = ${quantity} WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        res.json({
+            'status': 'Entry door updated'
+        });
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Entry Door could not be updated');
+    }
+}
+
 // Remove Entry Door
 quotesController.removeEntryDoor = async(req, res) => {
     const {

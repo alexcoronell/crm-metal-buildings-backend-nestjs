@@ -10,6 +10,7 @@ router.post('/create', quoteController.create);
 router.put('/update', quoteController.update);
 router.put('/remove', quoteController.remove);
 router.post('/getEntryDoors', quoteController.getEntryDoors);
+router.put('/updateEntryDoor', quoteController.updateEntryDoor);
 router.delete('/removeEntryDoor/:id', quoteController.removeEntryDoor);
 router.post('/getWindows', quoteController.getWindows);
 router.delete('/removeWindow/:id', quoteController.removeWindow);
