@@ -283,6 +283,24 @@ quotesController.getWindows = async(req, res) => {
     }
 }
 
+// Update Window
+quotesController.updateWindow = async(req, res) => {
+    const {
+        id,
+        quantity
+    } = req.body;
+    const query = `UPDATE quoteWindows SET quantity = ${quantity} WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        res.json({
+            'status': 'Window updated'
+        });
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Window could not be updated');
+    }
+}
+
 // Remove Window
 quotesController.removeWindow = async(req, res) => {
     const {
@@ -311,6 +329,24 @@ quotesController.getFrameOuts = async(req, res) => {
     } catch (e) {
         console.error(e.error);
         return res.status(401).send('There is a problem to show the information');
+    }
+}
+
+// Update Frame Out
+quotesController.updateFrameOut = async(req, res) => {
+    const {
+        id,
+        quantity
+    } = req.body;
+    const query = `UPDATE quoteFrameOuts SET quantity = ${quantity} WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        res.json({
+            'status': 'Frame Out updated'
+        });
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Frame Out could not be updated');
     }
 }
 
@@ -345,6 +381,24 @@ quotesController.getOverheadDoors = async(req, res) => {
     }
 }
 
+// Update Overhead Door
+quotesController.updateOverheadDoor = async(req, res) => {
+    const {
+        id,
+        quantity
+    } = req.body;
+    const query = `UPDATE quoteOverheadDoors SET quantity = ${quantity} WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        res.json({
+            'status': 'Overhead Door updated'
+        });
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Overhead Door could not be updated');
+    }
+}
+
 // Remove Window
 quotesController.removeOverheadDoor = async(req, res) => {
     const {
@@ -376,7 +430,25 @@ quotesController.getExtraPanels = async(req, res) => {
     }
 }
 
-// Remove Window
+// Update Extra Panel
+quotesController.updateExtraPanel = async(req, res) => {
+    const {
+        id,
+        quantity
+    } = req.body;
+    const query = `UPDATE quoteExtraPanels SET quantity = ${quantity} WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        res.json({
+            'status': 'Extra Panel updated'
+        });
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Extra Panel could not be updated');
+    }
+}
+
+// Remove Extra Panel
 quotesController.removeExtraPanel = async(req, res) => {
     const {
         id

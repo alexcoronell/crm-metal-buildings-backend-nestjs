@@ -13,12 +13,16 @@ router.post('/getEntryDoors', quoteController.getEntryDoors);
 router.put('/updateEntryDoor', quoteController.updateEntryDoor);
 router.delete('/removeEntryDoor/:id', quoteController.removeEntryDoor);
 router.post('/getWindows', quoteController.getWindows);
+router.put('/updateWindow', quoteController.updateWindow);
 router.delete('/removeWindow/:id', quoteController.removeWindow);
 router.post('/getFrameOuts', quoteController.getFrameOuts);
+router.put('/updateFrameOut', quoteController.updateFrameOut);
 router.delete('/removeFrameOut/:id', quoteController.removeFrameOut);
 router.post('/getOverheadDoors', quoteController.getOverheadDoors);
+router.put('/updateOverheadDoor', quoteController.updateOverheadDoor);
 router.delete('/removeOverheadDoor/:id', quoteController.removeOverheadDoor);
 router.post('/getExtraPanels', quoteController.getExtraPanels);
+router.put('/updateExtraPanel', quoteController.updateExtraPanel);
 router.delete('/removeExtraPanel/:id', quoteController.removeExtraPanel);
 
 router.get('/getAllTasks', quoteController.getAllTasks);
