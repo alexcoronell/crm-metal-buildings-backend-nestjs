@@ -143,47 +143,39 @@ quotesController.create = async(req, res) => {
 
 // Update Quote
 quotesController.update = async(req, res) => {
-    let {
-        id,
-        quoteName,
-        subTotal,
-        downPayment,
-        grandTotal,
-        width,
-        length,
-        height,
-        roofType,
-        anchors,
-        drawings,
-        frameGauge,
-        certification,
-        certificationType,
-        roofGauge,
-        roofPitch,
-        extraBraces,
-        extraBow,
-        wallPanelGauge,
-        panelDirection,
-        wainscoate,
-        leftSide,
-        rightSide,
-        coloredScrews,
-        frontEnd,
-        backEnd,
-        extraEnd,
-        entryDoor,
-        windows,
-        frameOut,
-        overheadDoor,
-        extraPanels,
-        buildOverFee,
-        insulation,
-        degreeCorners,
-        delivery,
-        instalation
-    } = req.body;
-    const query = `UPDATE quotes SET quoteName = ${quoteName}, subTotal = ${subTotal}, downPayment = ${downPayment}, grandTotal = ${grandTotal}, width = ${width},
-    length = '${length}', height = '${height}', roofType = '${roofType}', anchors = '${anchors}', drawings = '${drawings}', frameGauge = '${frameGauge}', certification = ${certification}, certificationType = '${certificationType}', roofGauge '${roofGauge}', roofPitch = '${roofPitch}', extraBraces = '${extraBraces}', extraBow = '${extraBow}', wallPanelGauge = '${wallPanelGauge}', panelDirection = '${panelDirection}', wainscoate = '${wainscoate}', leftSide = '${leftSide}', rightSide = '${rightSide}', coloredScrews = ${coloredScrews}, frontEnd = '${frontEnd}', backEnd = '${backEnd}', extraEnd = '${extraEnd}', entryDoor = '${entryDoor}', windows = '${windows}', frameOut = '${frameOut}', overheadDoor = '${overheadDoor}', extraPanels = '${extraPanels}', buildOverFee = '${buildOverFee}', insulation = '${insulation}', degreeCorners = '${degreeCorners}', delivery = ${delivery}, instalation = ${instalation}  WHERE id = ${id}`;
+    const id = req.body.id;
+    const idLead = req.body.idLead;
+    const quoteName = req.body.quoteName;
+    const buildingType = req.body.buildingType;
+    const width = req.body.width;
+    const length = req.body.length;
+    const height = req.body.height;
+    const roofType = req.body.roofType;
+    const anchors = req.body.anchors;
+    const drawings = req.body.drawings;
+    const frameGauge = req.body.frameGauge;
+    const certification = req.body.certification == true ? 1 : 0;
+    const certificationType = req.body.certificationType;
+    const roofGauge = req.body.roofGauge;
+    const roofPitch = req.body.roofPitch;
+    const extraBraces = req.body.extraBraces;
+    const extraBow = req.body.extraBow;
+    const wallPanelGauge = req.body.wallPanelGauge;
+    const panelDirection = req.body.panelDirection;
+    const wainscoate = req.body.wainscoate == true ? 1 : 0;
+    const leftSide = req.body.leftSide;
+    const rightSide = req.body.rightSide;
+    const coloredScrews = req.body.coloredScrews == true ? 1 : 0;
+    const frontEnd = req.body.frontEnd;
+    const backEnd = req.body.backEnd;
+    const extraEnd = req.body.extraEnd;
+    const buildOverFee = req.body.buildOverFee;
+    const insulation = req.body.insulation;
+    const degreeCorners = req.body.degreeCorners;
+    const delivery = req.body.delivery == true ? 1 : 0;
+    const instalation = req.body.instalation == true ? 1 : 0;
+
+    const query = `UPDATE quotes SET quoteName = '${quoteName}', width = ${width}, length = ${length}, height = ${height}, roofType = '${roofType}', anchors = '${anchors}', drawings = '${drawings}', frameGauge = '${frameGauge}', certification = ${certification}, certificationType = '${certificationType}', roofGauge = '${roofGauge}', roofPitch = '${roofPitch}', extraBraces = "${extraBraces}", extraBow = "${extraBow}", wallPanelGauge = '${wallPanelGauge}', panelDirection = '${panelDirection}', wainscoate = ${wainscoate}, leftSide = '${leftSide}', rightSide = '${rightSide}', coloredScrews = ${coloredScrews}, frontEnd = '${frontEnd}', backEnd = '${backEnd}', extraEnd = '${extraEnd}', buildOverFee = '${buildOverFee}', insulation = '${insulation}', degreeCorners = '${degreeCorners}', delivery = ${delivery}, instalation = ${instalation}  WHERE id = ${id}`;
     try {
         const response = await pool.query(query);
         console.log('Quote updated')
@@ -191,7 +183,7 @@ quotesController.update = async(req, res) => {
             'status': 'Quote updated'
         })
     } catch (e) {
-        console.error(e.error)
+        console.error(e)
         return res.status(401).send('The quote could not be updated');
     }
 }
@@ -231,6 +223,24 @@ quotesController.getEntryDoors = async(req, res) => {
     } catch (e) {
         console.error(e.error);
         return res.status(401).send('There is a problem to show the information');
+    }
+}
+
+// Add / Create Entry Door
+quotesController.addEntryDoor = async(req, res) => {
+    let newAccessorie = {};
+    newAccessorie.idQuote = req.body.idQuote;
+    newAccessorie.description = req.body.description;
+    newAccessorie.quantity = req.body.quantity;
+    const query = 'INSERT INTO quoteEntryDoors SET ?';
+    try {
+        const response = pool.query(query, newAccessorie);
+        return res.json({
+            'status': 'Entry door added'
+        })
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Entry door could not be added');
     }
 }
 
@@ -283,6 +293,24 @@ quotesController.getWindows = async(req, res) => {
     }
 }
 
+// Add / Create Window
+quotesController.addWindow = async(req, res) => {
+    let newAccessorie = {};
+    newAccessorie.idQuote = req.body.idQuote;
+    newAccessorie.description = req.body.description;
+    newAccessorie.quantity = req.body.quantity;
+    const query = 'INSERT INTO quoteWindows SET ?';
+    try {
+        const response = pool.query(query, newAccessorie);
+        return res.json({
+            'status': 'Window added'
+        })
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Window could not be added');
+    }
+}
+
 // Update Window
 quotesController.updateWindow = async(req, res) => {
     const {
@@ -329,6 +357,24 @@ quotesController.getFrameOuts = async(req, res) => {
     } catch (e) {
         console.error(e.error);
         return res.status(401).send('There is a problem to show the information');
+    }
+}
+
+// Add / Create Frame Out
+quotesController.addFrameOut = async(req, res) => {
+    let newAccessorie = {};
+    newAccessorie.idQuote = req.body.idQuote;
+    newAccessorie.description = req.body.description;
+    newAccessorie.quantity = req.body.quantity;
+    const query = 'INSERT INTO quoteFrameOuts SET ?';
+    try {
+        const response = pool.query(query, newAccessorie);
+        return res.json({
+            'status': 'Frame Out added'
+        })
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Frame Out could not be added');
     }
 }
 
@@ -381,6 +427,24 @@ quotesController.getOverheadDoors = async(req, res) => {
     }
 }
 
+// Add / Create Overhead Door
+quotesController.addOverheadDoor = async(req, res) => {
+    let newAccessorie = {};
+    newAccessorie.idQuote = req.body.idQuote;
+    newAccessorie.description = req.body.description;
+    newAccessorie.quantity = req.body.quantity;
+    const query = 'INSERT INTO quoteOverheadDoors SET ?';
+    try {
+        const response = pool.query(query, newAccessorie);
+        return res.json({
+            'status': 'Overhead Door added'
+        })
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Overhead Door could not be added');
+    }
+}
+
 // Update Overhead Door
 quotesController.updateOverheadDoor = async(req, res) => {
     const {
@@ -399,7 +463,7 @@ quotesController.updateOverheadDoor = async(req, res) => {
     }
 }
 
-// Remove Window
+// Remove Overhead Door
 quotesController.removeOverheadDoor = async(req, res) => {
     const {
         id
@@ -427,6 +491,24 @@ quotesController.getExtraPanels = async(req, res) => {
     } catch (e) {
         console.error(e.error);
         return res.status(401).send('There is a problem to show the information');
+    }
+}
+
+// Add / Create Extra Panel
+quotesController.addExtraPanel = async(req, res) => {
+    let newAccessorie = {};
+    newAccessorie.idQuote = req.body.idQuote;
+    newAccessorie.description = req.body.description;
+    newAccessorie.quantity = req.body.quantity;
+    const query = 'INSERT INTO quoteExtraPanels SET ?';
+    try {
+        const response = pool.query(query, newAccessorie);
+        return res.json({
+            'status': 'Extra Panel added'
+        })
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Extra Panel could not be added');
     }
 }
 
