@@ -57,47 +57,64 @@ quotesController.getDetail = async(req, res) => {
 quotesController.create = async(req, res) => {
     let idQuote = 0;
     let newQuote = {}
-    newQuote.idLead = req.body.idLead
-    newQuote.quoteName = req.body.quoteName
-    newQuote.buildingType = req.body.buildingType
-    newQuote.width = req.body.width
-    newQuote.length = req.body.length
-    newQuote.height = req.body.height
-    newQuote.roofType = req.body.roofType
-    newQuote.anchors = req.body.anchors
-    newQuote.drawings = req.body.drawings
-    newQuote.frameGauge = req.body.frameGauge
-    newQuote.certification = req.body.certification
-    newQuote.certificationType = req.body.certificationType
-    newQuote.roofGauge = req.body.roofGauge
-    newQuote.roofPitch = req.body.roofPitch
-    newQuote.extraBraces = req.body.extraBraces
-    newQuote.extraBow = req.body.extraBow
-    newQuote.wallPanelGauge = req.body.wallPanelGauge
-    newQuote.panelDirection = req.body.panelDirection
-    newQuote.wainscoate = req.body.wainscoate
-    newQuote.leftSide = req.body.leftSide
-    newQuote.rightSide = req.body.rightSide
-    newQuote.coloredScrews = req.body.coloredScrews
-    newQuote.frontEnd = req.body.frontEnd
-    newQuote.backEnd = req.body.backEnd
-    newQuote.extraEnd = req.body.extraEnd
-    newQuote.buildOverFee = req.body.buildOverFee
-    newQuote.insulation = req.body.insulation
-    newQuote.degreeCorners = req.body.degreeCorners
-    newQuote.delivery = req.body.delivery
-    newQuote.instalation = req.body.instalation
+    newQuote.idLead = req.body.idLead;
+    newQuote.quoteName = req.body.quoteName;
+    newQuote.buildingType = req.body.buildingType;
+    newQuote.width = req.body.width;
+    newQuote.length = req.body.length;
+    newQuote.height = req.body.height;
+    newQuote.roofType = req.body.roofType;
+    newQuote.anchors = req.body.anchors;
+    newQuote.drawings = req.body.drawings;
+    newQuote.frameGauge = req.body.frameGauge;
+    newQuote.certification = req.body.certification;
+    newQuote.certificationType = req.body.certificationType;
+    newQuote.roofGauge = req.body.roofGauge;
+    newQuote.roofPitch = req.body.roofPitch;
+    newQuote.extraBraces = req.body.extraBraces;
+    newQuote.extraBow = req.body.extraBow;
+    newQuote.wallPanelGauge = req.body.wallPanelGauge;
+    newQuote.panelDirection = req.body.panelDirection;
+    newQuote.wainscoate = req.body.wainscoate;
+    newQuote.leftSide = req.body.leftSide;
+    newQuote.rightSide = req.body.rightSide;
+    newQuote.coloredScrews = req.body.coloredScrews;
+    newQuote.frontEnd = req.body.frontEnd;
+    newQuote.backEnd = req.body.backEnd;
+    newQuote.extraEnd = req.body.extraEnd;
+    newQuote.buildOverFee = req.body.buildOverFee;
+    newQuote.insulation = req.body.insulation;
+    newQuote.degreeCorners = req.body.degreeCorners;
+    newQuote.delivery = req.body.delivery;
+    newQuote.instalation = req.body.instalation;
     newQuote.certification = newQuote.certification == true ? 1 : 0;
     newQuote.wainscoate = newQuote.wainscoate == true ? 1 : 0;
     newQuote.coloredScrews = newQuote.coloredScrews == true ? 1 : 0;
     newQuote.delivery = newQuote.delivery == true ? 1 : 0;
     newQuote.instalation = newQuote.instalation == true ? 1 : 0;
 
+    // Price variables
+    newQuote.buildingAmount = req.body.buildingAmount;
+    newQuote.manufacturerDiscount = req.body.manufacturerDiscount;
+    newQuote.dealerDeposit = req.body.dealerDeposit;
+    newQuote.cardProcessingFee = req.body.cardProcessingFee;
+    newQuote.gravy = req.body.gravy;
+    newQuote.salesTax = req.body.salesTax;
+    newQuote.aditionalCharges = req.body.aditionalCharges;
+
+    // Calcs
+    newQuote.subTotal = newQuote.buildingAmount - newQuote.manufacturerDiscount;
+    newQuote.downpayment = newQuote.dealerDeposit + newQuote.cardProcessingFee + newQuote.gravy;
+    newQuote.subTotalDeposit = newQuote.subTotal - newQuote.dealerDeposit;
+    newQuote.dueUponInstallation = newQuote.subTotalDeposit + newQuote.salesTax + newQuote.cardProcessingFee;
+    newQuote.grandTotal = newQuote.dueUponInstallation + newQuote.downpayment;
+
     let entryDoor = req.body.entryDoor;
     let windows = req.body.windows;
     let frameOut = req.body.frameOut;
     let overheadDoor = req.body.overheadDoor;
     let extraPanels = req.body.extraPanels;
+
     const query = `INSERT INTO quotes SET ?`;
     const queryEntryDoors = 'INSERT INTO quoteEntryDoors SET ?';
     const queryWindows = 'INSERT INTO quoteWindows SET ?';
