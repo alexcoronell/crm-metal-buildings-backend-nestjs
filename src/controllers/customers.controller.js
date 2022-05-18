@@ -4,6 +4,18 @@ const helpers = require('./helpers');
 
 const customerController = {};
 
+// Get count customers not removed
+customerController.count = async(req, res) => {
+    const query = "SELECT COUNT(*) as count FROM customers WHERE removed = 0"
+    try {
+        const response = await pool.query(query);
+        res.json(response[0]);
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // Get All customers
 customerController.getAll = async(req, res) => {
     const query = `SELECT c.id, c.idLead, l.fullname, l.email, l.alternativeEmail, l.zipcode, l.state, l.city, l.county, l.address, l.cellphone, l.phone, l.preferedMethodContact, l.status, l.source, l.specifySource, l.contactTime, l.aditionalInformation, l.isCustomer, l.createdOn, l.modifiedOn, l.owner, u2.name, u2.surname , l.createdBy, u.username FROM customers c LEFT JOIN leads l ON l.id = c.idLead INNER JOIN users u ON l.createdBy = u.id INNER JOIN users u2 ON l.owner = u2.id WHERE l.removed = 0 and l.isCustomer = 1`;

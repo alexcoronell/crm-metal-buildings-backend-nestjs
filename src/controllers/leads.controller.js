@@ -3,6 +3,18 @@ const helpers = require('./helpers');
 
 const leadController = {};
 
+// Get count leads not removed and not isACustomer
+leadController.count = async(req, res) => {
+    const query = "SELECT COUNT(*) as count FROM leads WHERE removed = 0 AND isCustomer = 0;"
+    try {
+        const response = await pool.query(query);
+        res.json(response[0]);
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // Get all leads
 leadController.getAll = async(req, res) => {
     const query = 'SELECT l.id, l.fullname, l.email, l.alternativeEmail, l.zipcode, l.state, l.city, l.county, l.address, l.cellphone, l.phone, l.preferedMethodContact, l.status, l.source, l.specifySource, l.contactTime, l.aditionalInformation, l.isCustomer, l.createdOn, l.modifiedOn, l.owner, u2.name, u2.surname , l.createdBy, u.username FROM leads l INNER JOIN users u ON l.createdBy = u.id INNER JOIN users u2 ON l.owner = u2.id WHERE l.removed = 0 and l.isCustomer = 0';

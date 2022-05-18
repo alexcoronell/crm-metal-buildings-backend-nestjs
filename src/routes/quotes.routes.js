@@ -3,6 +3,7 @@ const router = express.Router();
 const quoteController = require('../controllers/quotes.controller');
 const helpers = require('../controllers/helpers');
 
+router.get('/count', quoteController.count);
 router.get('/get', quoteController.getAll);
 router.post('/get', quoteController.get);
 router.get('/details/:id', quoteController.getDetail);

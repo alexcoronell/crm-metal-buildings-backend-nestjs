@@ -3,6 +3,18 @@ const helpers = require('./helpers');
 
 const quotesController = {};
 
+// Get count quotes not removed
+quotesController.count = async(req, res) => {
+    const query = "SELECT COUNT(*) as count FROM quotes WHERE removed = 0"
+    try {
+        const response = await pool.query(query);
+        res.json(response[0]);
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // Get All Quotes
 quotesController.getAll = async(req, res) => {
     const query = 'SELECT q.id, q.idLead, q.quoteName, l.fullname, q.statusQuote, q.createdOn, q.modifiedOn, q.subTotal, q.downPayment, q.grandTotal, l.owner, u.name, u.surname FROM quotes q INNER JOIN leads l ON q.idLead = l.id INNER JOIN users u ON l.owner = u.id WHERE q.removed = 0';

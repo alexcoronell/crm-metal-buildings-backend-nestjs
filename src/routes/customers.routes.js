@@ -3,6 +3,7 @@ const router = express.Router();
 const customerController = require('../controllers/customers.controller');
 const helpers = require('../controllers/helpers');
 
+router.get('/count', customerController.count);
 router.get('/get', customerController.getAll);
 router.get('/details/:id', customerController.getDetail);
 router.post('/get', customerController.get);
