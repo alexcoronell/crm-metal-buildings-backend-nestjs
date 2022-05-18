@@ -14,6 +14,7 @@ router.put('/convert', leadController.convertLead);
 router.put('/changeStatus', leadController.changeStatus);
 router.put('/changeOwner', leadController.changeOwner);
 router.put('/remove', leadController.remove);
+router.get('/getAllNotes', leadController.getAllNotes);
 router.get('/getNotes/:idLead', leadController.getNotes);
 router.post('/newNote', leadController.newNote);
 router.put('/updateNote', leadController.updateNote);

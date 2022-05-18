@@ -291,14 +291,29 @@ leadController.remove = async(req, res) => {
     }
 };
 
+// Get All Notes
+leadController.getAllNotes = async(req, res) => {
+    const query = `SELECT * FROM leadCustomerNotes ORDER BY id DESC`
+    try {
+        const response = await pool.query(query);
+        return res.json(response);
+    } catch (e) {
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // Get Notes
 leadController.getNotes = async(req, res) => {
     const {
         idLead
     } = req.params
     const query = `SELECT * FROM leadCustomerNotes WHERE idLead = ${idLead} ORDER BY id DESC`;
-    const response = await pool.query(query);
-    return res.json(response);
+    try {
+        const response = await pool.query(query);
+        return res.json(response);
+    } catch (e) {
+        return res.status(401).send('There is a problem to show the information');
+    }
 }
 
 // New Note
