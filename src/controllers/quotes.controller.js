@@ -206,21 +206,13 @@ quotesController.remove = async(req, res) => {
     const query = `UPDATE quotes SET removed = 1 WHERE id = ${id}`;
     try {
         const response = await pool.query(query);
-        const queryRemoveDetails = `UPDATE quote_delail removed = 1 WHERE id_quote = ${id}`
-        try {
-            const response = await pool.query(queryRemoveDetails);
-            console.log('Quote removed')
-            return res.json({
-                'status': 'Quote removed'
-            })
-        } catch (e) {
-            const queryUndo = `UPDATE quotes SET removed = 0 WHERE id = ${id}`
-            const response = pool.query(queryUndo);
-            console.error(e.error);
-            return res.status(401).send("The quote could not be removed")
-        }
+        const queryRemoveDetails = `UPDATE quote_delail removed = 1 WHERE id_quote = ${id}`;
+        console.log('Quote removed')
+        return res.json({
+            'status': 'Quote removed'
+        })
     } catch (e) {
-        console.error(e.error);
+        console.error(e);
         return res.status(401).send("The quote could not be removed")
     }
 }
