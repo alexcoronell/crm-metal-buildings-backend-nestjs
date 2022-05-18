@@ -564,6 +564,19 @@ quotesController.getAllTasks = async(req, res) => {
     }
 }
 
+// Get Tasks by quote
+quotesController.getTasks = async(req, res) => {
+    const id = req.params.id;
+    const query = `SELECT * FROM quoteTasks WHERE idQuote = ${id}`;
+    try {
+        const response = await pool.query(query);
+        res.json(response);
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // Get Task
 quotesController.getTask = async(req, res) => {
     const id = req.body.id;
