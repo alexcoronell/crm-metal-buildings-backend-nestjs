@@ -233,6 +233,32 @@ quotesController.update = async(req, res) => {
     }
 }
 
+// Convert to Order
+quotesController.convert = async(req, res) => {
+    const id = req.body.id;
+    const query = `UPDATE quotes SET statusQuote = 'Converted in Order', isAnOrder = 1 WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        newOrder = {};
+        newOrder.idQuote = id;
+        newOrder.statusOrder = 'Generated';
+        const createOrderQuery = `INSERT INTO orders SET ?`;
+        try {
+            const response = await pool.query(createOrderQuery, newOrder)
+            return res.json({
+                'status': 'Quote converted in Order'
+            })
+        } catch (e) {
+            const queryUndo = `UPDATE quotes SET statusQuote = 'Generated', isAnOrder = 0 WHERE id = ${id}`;
+            console.error(e);
+            return res.status(401).send('The Quote could not be converted in order');
+        }
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('The Quote could not be converted in order');
+    }
+}
+
 // Remove Quote
 quotesController.remove = async(req, res) => {
     const id = req.body.id;

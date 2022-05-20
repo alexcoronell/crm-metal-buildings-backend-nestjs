@@ -9,6 +9,7 @@ router.post('/get', quoteController.get);
 router.get('/details/:id', quoteController.getDetail);
 router.post('/create', quoteController.create);
 router.put('/update', quoteController.update);
+router.put('/convert', quoteController.convert);
 router.put('/remove', quoteController.remove);
 router.post('/getEntryDoors', quoteController.getEntryDoors);
 router.put('/updateEntryDoor', quoteController.updateEntryDoor);
