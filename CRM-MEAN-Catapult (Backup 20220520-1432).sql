@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: May 18, 2022 at 04:30 PM
+-- Generation Time: May 20, 2022 at 03:31 PM
 -- Server version: 10.3.34-MariaDB-0ubuntu0.20.04.1
 -- PHP Version: 7.4.29
 
@@ -132,6 +132,19 @@ INSERT INTO `leads` (`id`, `fullname`, `email`, `alternativeEmail`, `companyName
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `orders`
+--
+
+CREATE TABLE `orders` (
+  `id` int(11) NOT NULL,
+  `idQuote` int(11) NOT NULL,
+  `statusOrder` varchar(150) NOT NULL,
+  `removed` tinyint(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `quoteEntryDoors`
 --
 
@@ -152,7 +165,8 @@ INSERT INTO `quoteEntryDoors` (`id`, `idQuote`, `description`, `quantity`) VALUE
 (10, 9, '36x80 walk door/cotagge window', 1),
 (11, 9, '36x84 HD Walk-in Door', 5),
 (14, 9, '48x84 HD Walk-in Door', 11),
-(19, 10, '36x80 walk door', 1);
+(19, 10, '36x80 walk door', 1),
+(20, 11, '36x80 walk door', 1);
 
 -- --------------------------------------------------------
 
@@ -176,7 +190,38 @@ INSERT INTO `quoteExtraPanels` (`id`, `idQuote`, `description`, `quantity`) VALU
 (3, 9, '3\'x 26\'', 7),
 (4, 9, '3\'x 51\'', 1),
 (5, 10, '3\'x 26\'', 1),
-(6, 10, '3\'x 46\'', 5);
+(6, 10, '3\'x 46\'', 5),
+(7, 11, '3\'x 26\'', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `quoteFiles`
+--
+
+CREATE TABLE `quoteFiles` (
+  `id` int(11) NOT NULL,
+  `idQuote` int(11) NOT NULL,
+  `fileName` varchar(250) NOT NULL,
+  `originalName` varchar(250) NOT NULL,
+  `uploadOn` timestamp NOT NULL DEFAULT current_timestamp(),
+  `type` varchar(100) NOT NULL,
+  `size` int(11) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `quoteFiles`
+--
+
+INSERT INTO `quoteFiles` (`id`, `idQuote`, `fileName`, `originalName`, `uploadOn`, `type`, `size`) VALUES
+(7, 9, '1653061703291.jpeg', 'Back.jpeg', '2022-05-20 15:48:23', 'image/jpeg', 48738),
+(8, 9, '1653064400644.jpeg', 'Front.jpeg', '2022-05-20 16:33:20', 'image/jpeg', 49632),
+(9, 9, '1653064421882.jpeg', 'Left.jpeg', '2022-05-20 16:33:41', 'image/jpeg', 48700),
+(10, 9, '1653064427098.jpeg', 'Right.jpeg', '2022-05-20 16:33:47', 'image/jpeg', 49091),
+(12, 10, '1653065850774.jpeg', 'Back.jpeg', '2022-05-20 16:57:30', 'image/jpeg', 222817),
+(13, 10, '1653065856634.jpeg', 'Front.jpeg', '2022-05-20 16:57:36', 'image/jpeg', 178704),
+(14, 10, '1653065863138.jpeg', 'Left.jpeg', '2022-05-20 16:57:43', 'image/jpeg', 201785),
+(15, 10, '1653065868463.jpeg', 'Right.jpeg', '2022-05-20 16:57:48', 'image/jpeg', 211080);
 
 -- --------------------------------------------------------
 
@@ -200,7 +245,8 @@ INSERT INTO `quoteFrameOuts` (`id`, `idQuote`, `description`, `quantity`) VALUES
 (5, 9, '15\' Wide - Garage Door Frame End W/O Door 16\'', 5),
 (8, 9, '20\' Wide - Garage Door Frame Side W/O Door 6\'', 1),
 (9, 9, '10\' Wide - Garage Door Frame Side W/O Door 11\'', 3),
-(10, 10, '10\' Wide - Garage Door Frame End W/O Door 11\'', 1);
+(10, 10, '10\' Wide - Garage Door Frame End W/O Door 11\'', 1),
+(11, 11, '10\' Wide - Garage Door Frame End W/O Door 11\'', 1);
 
 -- --------------------------------------------------------
 
@@ -224,7 +270,8 @@ INSERT INTO `quoteOverheadDoors` (`id`, `idQuote`, `description`, `quantity`) VA
 (4, 9, '6\'x8\' installed on end', 1),
 (5, 9, '8\'x8\' installed on end', 4),
 (6, 10, '6\'x6\' installed on end', 2),
-(7, 10, '12\'x12\' installed on side', 2);
+(7, 10, '12\'x12\' installed on side', 2),
+(8, 11, '6\'x8\' installed on end', 1);
 
 -- --------------------------------------------------------
 
@@ -240,10 +287,6 @@ CREATE TABLE `quotes` (
   `createdBy` int(11) NOT NULL,
   `createdOn` timestamp NOT NULL DEFAULT current_timestamp(),
   `modifiedOn` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `subTotal` int(11) NOT NULL DEFAULT 0,
-  `downPayment` int(11) NOT NULL DEFAULT 0,
-  `grandTotal` int(11) NOT NULL DEFAULT 0,
-  `removed` tinyint(1) NOT NULL DEFAULT 0,
   `buildingType` varchar(250) NOT NULL,
   `width` varchar(250) NOT NULL,
   `length` varchar(250) NOT NULL,
@@ -271,16 +314,31 @@ CREATE TABLE `quotes` (
   `insulation` varchar(250) NOT NULL,
   `degreeCorners` varchar(250) NOT NULL,
   `delivery` tinyint(1) NOT NULL,
-  `instalation` tinyint(1) NOT NULL
+  `instalation` tinyint(1) NOT NULL,
+  `buildingAmount` float NOT NULL DEFAULT 0,
+  `manufacturerDiscount` float NOT NULL DEFAULT 0,
+  `subTotal` float NOT NULL DEFAULT 0,
+  `dealerDeposit` float NOT NULL DEFAULT 0,
+  `cardProcessingFee` float NOT NULL DEFAULT 0,
+  `gravy` float DEFAULT 0,
+  `downpayment` float NOT NULL DEFAULT 0,
+  `subTotalDeposit` float NOT NULL DEFAULT 0,
+  `salesTax` float NOT NULL DEFAULT 0,
+  `aditionalCharges` float NOT NULL DEFAULT 0,
+  `dueUponInstallation` float NOT NULL DEFAULT 0,
+  `grandTotal` float NOT NULL DEFAULT 0,
+  `isAnOrder` tinyint(1) NOT NULL DEFAULT 0,
+  `removed` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `quotes`
 --
 
-INSERT INTO `quotes` (`id`, `idLead`, `quoteName`, `statusQuote`, `createdBy`, `createdOn`, `modifiedOn`, `subTotal`, `downPayment`, `grandTotal`, `removed`, `buildingType`, `width`, `length`, `height`, `roofType`, `anchors`, `drawings`, `frameGauge`, `certification`, `certificationType`, `roofGauge`, `roofPitch`, `extraBraces`, `extraBow`, `wallPanelGauge`, `panelDirection`, `wainscoate`, `leftSide`, `rightSide`, `coloredScrews`, `frontEnd`, `backEnd`, `extraEnd`, `buildOverFee`, `insulation`, `degreeCorners`, `delivery`, `instalation`) VALUES
-(9, 14, 'Quote Test One Updated', 'Generated', 0, '2022-05-13 15:36:31', '2022-05-18 14:03:36', 0, 0, 0, 0, 'Building', '60', '200', '20', 'A-Frame Vertical', 'Asphalt / Rock', 'Site Specific W/ Calcs', '2in. x 3in. 14Ga', 1, '120MPH/30PSF', 'Roof 26 Ga.', '3/12', '3\'', '5\'', 'Walls 29Ga', 'Horizontal', '1', 'Full side', 'Full side', 1, 'Full end', 'Full end', 'Extended Gable', 'Camper of Other', 'Roof Double Bubble', 'yes', 1, 0),
-(10, 3, 'Quote Test Two', 'Generated', 0, '2022-05-18 16:49:13', '2022-05-18 16:49:13', 0, 0, 0, 0, 'Combo', '15', '35', '10', 'A-Frame Vertical', 'Interior Anchors', 'Site Specific', '2.25in. x 2.25in. 12Ga', 1, '120MPH/30PSF', 'Roof 29 Ga.', 'Custom', 'None', 'None', 'Walls 29Ga', 'Vertical', '1', 'Full side', 'Half side', 0, 'Gable Only', 'Full end', 'Gable Only', 'Nothing', 'None', 'No', 0, 1);
+INSERT INTO `quotes` (`id`, `idLead`, `quoteName`, `statusQuote`, `createdBy`, `createdOn`, `modifiedOn`, `buildingType`, `width`, `length`, `height`, `roofType`, `anchors`, `drawings`, `frameGauge`, `certification`, `certificationType`, `roofGauge`, `roofPitch`, `extraBraces`, `extraBow`, `wallPanelGauge`, `panelDirection`, `wainscoate`, `leftSide`, `rightSide`, `coloredScrews`, `frontEnd`, `backEnd`, `extraEnd`, `buildOverFee`, `insulation`, `degreeCorners`, `delivery`, `instalation`, `buildingAmount`, `manufacturerDiscount`, `subTotal`, `dealerDeposit`, `cardProcessingFee`, `gravy`, `downpayment`, `subTotalDeposit`, `salesTax`, `aditionalCharges`, `dueUponInstallation`, `grandTotal`, `isAnOrder`, `removed`) VALUES
+(9, 14, 'Quote Test One Updated', 'Generated', 0, '2022-05-13 15:36:31', '2022-05-19 15:08:56', 'Building', '60', '200', '20', 'A-Frame Vertical', 'Asphalt / Rock', 'Site Specific W/ Calcs', '2in. x 3in. 14Ga', 1, '120MPH/30PSF', 'Roof 26 Ga.', '3/12', '3\'', '5\'', 'Walls 29Ga', 'Horizontal', '1', 'Full side', 'Full side', 1, 'Full end', 'Full end', 'Extended Gable', 'Camper of Other', 'Roof Double Bubble', 'yes', 1, 0, 2850, 0, 2850, 342, 10.26, 0, 352.26, 2508, 151.05, 0, 2669.31, 3021.57, 0, 0),
+(10, 3, 'Quote Test Two', 'Generated', 0, '2022-05-18 16:49:13', '2022-05-19 15:21:12', 'Combo', '15', '35', '10', 'A-Frame Vertical', 'Interior Anchors', 'Site Specific', '2.25in. x 2.25in. 12Ga', 1, '120MPH/30PSF', 'Roof 29 Ga.', 'Custom', 'None', 'None', 'Walls 29Ga', 'Vertical', '1', 'Full side', 'Half side', 0, 'Gable Only', 'Full end', 'Gable Only', 'Nothing', 'None', 'No', 0, 1, 113003, 0, 113003, 16950.4, 508.51, 0, 17459, 96052.5, 7345.19, 11300.3, 103906, 121365, 0, 0),
+(11, 14, 'Quote test three', 'Generated', 0, '2022-05-19 14:11:22', '2022-05-19 15:06:25', 'Building', '12', '20', '6', 'A-Frame Horizontal', 'Concrete', 'Generic State Stamped', '2.25in. x 2.25in. 12Ga', 1, '105MPH/20PSF', 'Roof 29 Ga.', '3/12', '3\'', '1\'', 'Walls 26Ga', 'Vertical', '1', 'Full side', 'Full side', 1, 'Full end', 'Full end', 'Gable Only', 'Camper of Other', 'Roof Double Bubble', '', 1, 0, 2850, 100, 2750, 342, 10.26, 0, 352.26, 2408, 151.05, 25, 2569.31, 2921.57, 0, 0);
 
 -- --------------------------------------------------------
 
@@ -329,7 +387,8 @@ INSERT INTO `quoteWindows` (`id`, `idQuote`, `description`, `quantity`) VALUES
 (7, 9, '36x36 Window Double pane Grid', 5),
 (8, 9, '30x53 Windows Double pane Grid', 3),
 (11, 10, '36x36 Window Double pane Grid', 2),
-(12, 10, '30x53 Windows Double pane Grid', 2);
+(12, 10, '30x53 Windows Double pane Grid', 2),
+(13, 11, '36x36 Window Double pane Grid', 1);
 
 -- --------------------------------------------------------
 
@@ -391,7 +450,15 @@ ALTER TABLE `leads`
   ADD PRIMARY KEY (`id`),
   ADD KEY `id` (`id`),
   ADD KEY `created_by` (`createdBy`),
-  ADD KEY `owner` (`owner`);
+  ADD KEY `owner` (`owner`),
+  ADD KEY `email` (`email`);
+
+--
+-- Indexes for table `orders`
+--
+ALTER TABLE `orders`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idQuote` (`idQuote`);
 
 --
 -- Indexes for table `quoteEntryDoors`
@@ -404,6 +471,13 @@ ALTER TABLE `quoteEntryDoors`
 -- Indexes for table `quoteExtraPanels`
 --
 ALTER TABLE `quoteExtraPanels`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idQuote` (`idQuote`);
+
+--
+-- Indexes for table `quoteFiles`
+--
+ALTER TABLE `quoteFiles`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idQuote` (`idQuote`);
 
@@ -473,34 +547,46 @@ ALTER TABLE `leads`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
 
 --
+-- AUTO_INCREMENT for table `orders`
+--
+ALTER TABLE `orders`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `quoteEntryDoors`
 --
 ALTER TABLE `quoteEntryDoors`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `quoteExtraPanels`
 --
 ALTER TABLE `quoteExtraPanels`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `quoteFiles`
+--
+ALTER TABLE `quoteFiles`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `quoteFrameOuts`
 --
 ALTER TABLE `quoteFrameOuts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `quoteOverheadDoors`
 --
 ALTER TABLE `quoteOverheadDoors`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `quotes`
 --
 ALTER TABLE `quotes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `quoteTasks`
@@ -512,7 +598,7 @@ ALTER TABLE `quoteTasks`
 -- AUTO_INCREMENT for table `quoteWindows`
 --
 ALTER TABLE `quoteWindows`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `users`
@@ -544,6 +630,12 @@ ALTER TABLE `leads`
   ADD CONSTRAINT `leads_ibfk_2` FOREIGN KEY (`createdBy`) REFERENCES `users` (`id`) ON DELETE NO ACTION ON UPDATE CASCADE;
 
 --
+-- Constraints for table `orders`
+--
+ALTER TABLE `orders`
+  ADD CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`idQuote`) REFERENCES `quotes` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
 -- Constraints for table `quoteEntryDoors`
 --
 ALTER TABLE `quoteEntryDoors`
@@ -554,6 +646,12 @@ ALTER TABLE `quoteEntryDoors`
 --
 ALTER TABLE `quoteExtraPanels`
   ADD CONSTRAINT `quoteExtraPanels_ibfk_1` FOREIGN KEY (`idQuote`) REFERENCES `quotes` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `quoteFiles`
+--
+ALTER TABLE `quoteFiles`
+  ADD CONSTRAINT `quoteFiles_ibfk_1` FOREIGN KEY (`idQuote`) REFERENCES `quotes` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `quoteFrameOuts`
