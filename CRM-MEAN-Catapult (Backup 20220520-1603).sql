@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: May 20, 2022 at 03:31 PM
+-- Generation Time: May 20, 2022 at 05:03 PM
 -- Server version: 10.3.34-MariaDB-0ubuntu0.20.04.1
 -- PHP Version: 7.4.29
 
@@ -44,7 +44,8 @@ INSERT INTO `customers` (`id`, `idLead`, `statusCustomer`, `removed`) VALUES
 (10, 14, 'New Customer', 0),
 (12, 11, 'New Customer', 0),
 (18, 22, 'New Customer', 0),
-(19, 2, 'New Customer', 0);
+(19, 2, 'New Customer', 0),
+(20, 3, 'New Customer', 0);
 
 -- --------------------------------------------------------
 
@@ -73,7 +74,8 @@ INSERT INTO `leadCustomerNotes` (`id`, `idLead`, `createdOn`, `title`, `content`
 (17, 14, '2022-05-13 17:11:11', 'New Note', 'Lorem Ipo'),
 (18, 14, '2022-05-16 22:27:15', 'First Customer note', 'ioioidfoidf'),
 (19, 3, '2022-05-18 19:19:22', 'Note One', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'),
-(20, 3, '2022-05-18 19:20:09', 'Note Two', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.');
+(20, 3, '2022-05-18 19:20:09', 'Note Two', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'),
+(21, 1, '2022-05-20 20:58:56', 'hshgsh', 'gshgsdhgsd');
 
 -- --------------------------------------------------------
 
@@ -115,7 +117,7 @@ CREATE TABLE `leads` (
 INSERT INTO `leads` (`id`, `fullname`, `email`, `alternativeEmail`, `companyName`, `zipcode`, `state`, `city`, `county`, `address`, `cellphone`, `phone`, `preferedMethodContact`, `status`, `createdOn`, `modifiedOn`, `createdBy`, `owner`, `source`, `specifySource`, `contactTime`, `aditionalInformation`, `isCustomer`, `removed`) VALUES
 (1, 'John Doe', 'jdoe@email.com', '', '', '10002', 'New York', 'New York', 'New York', 'Street 98 #4545', '555-55-55', '555-44-33', 'Call in the morning', 'Converted in customer', '2022-04-22 16:26:55', '2022-05-09 17:13:15', 1, 3, 'Referral', 'Other client', '', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', 1, 0),
 (2, ' Amery Swift ', 'aswift@email.com', '', '', '98101', 'Washington', 'Seatle', 'Seatle', 'Street 98 #4545', '555-55-55', '555-44-33', 'call', 'Converted in customer', '2022-04-22 16:42:49', '2022-05-16 22:28:37', 1, 1, '', 'Website', '', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Updated', 1, 0),
-(3, 'Jade Pearson', 'pearson@email.com', '', '', '98101', 'Washington', 'Seatle', 'Seatle', 'Street 98 #4545', '555-55-55', '555-44-33', '', 'New Lead', '2022-04-22 16:43:07', '2022-05-16 22:30:28', 1, 3, '', '', '', '', 0, 0),
+(3, 'Jade Pearson', 'pearson@email.com', '', '', '98101', 'Washington', 'Seatle', 'Seatle', 'Street 98 #4545', '555-55-55', '555-44-33', '', 'Converted in customer', '2022-04-22 16:43:07', '2022-05-20 20:51:45', 1, 3, '', '', '', '', 1, 0),
 (4, 'Fran Harvey', 'harvey@email.com', '', '', '98101', 'Washington', 'Seatle', 'Seatle', 'Street 98 #4545', '555-55-55', '555-44-33', '', 'test', '2022-04-22 16:43:23', '2022-05-04 19:12:29', 1, 1, '', '', '', '', 0, 0),
 (5, 'Shaye Alberts', 'salberts@email.com', '', '', '98101', 'Washington', 'Seatle', 'Seatle', 'Street 98 #4545', '555-55-55', '555-44-33', '', 'test', '2022-04-22 16:43:38', '2022-05-09 17:23:21', 1, 1, '', '', '', '', 0, 0),
 (6, 'Fortune Kellogg', 'fkellogg@email.com', '', '', '98101', 'Washington', 'Seatle', 'Seatle', 'Street 98 #4545', '555-55-55', '555-44-33', '', 'test', '2022-04-22 16:43:56', '2022-05-05 15:29:41', 1, 1, '', '', '', '', 0, 0),
@@ -141,6 +143,13 @@ CREATE TABLE `orders` (
   `statusOrder` varchar(150) NOT NULL,
   `removed` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `orders`
+--
+
+INSERT INTO `orders` (`id`, `idQuote`, `statusOrder`, `removed`) VALUES
+(1, 9, 'Generated', 0);
 
 -- --------------------------------------------------------
 
@@ -336,7 +345,7 @@ CREATE TABLE `quotes` (
 --
 
 INSERT INTO `quotes` (`id`, `idLead`, `quoteName`, `statusQuote`, `createdBy`, `createdOn`, `modifiedOn`, `buildingType`, `width`, `length`, `height`, `roofType`, `anchors`, `drawings`, `frameGauge`, `certification`, `certificationType`, `roofGauge`, `roofPitch`, `extraBraces`, `extraBow`, `wallPanelGauge`, `panelDirection`, `wainscoate`, `leftSide`, `rightSide`, `coloredScrews`, `frontEnd`, `backEnd`, `extraEnd`, `buildOverFee`, `insulation`, `degreeCorners`, `delivery`, `instalation`, `buildingAmount`, `manufacturerDiscount`, `subTotal`, `dealerDeposit`, `cardProcessingFee`, `gravy`, `downpayment`, `subTotalDeposit`, `salesTax`, `aditionalCharges`, `dueUponInstallation`, `grandTotal`, `isAnOrder`, `removed`) VALUES
-(9, 14, 'Quote Test One Updated', 'Generated', 0, '2022-05-13 15:36:31', '2022-05-19 15:08:56', 'Building', '60', '200', '20', 'A-Frame Vertical', 'Asphalt / Rock', 'Site Specific W/ Calcs', '2in. x 3in. 14Ga', 1, '120MPH/30PSF', 'Roof 26 Ga.', '3/12', '3\'', '5\'', 'Walls 29Ga', 'Horizontal', '1', 'Full side', 'Full side', 1, 'Full end', 'Full end', 'Extended Gable', 'Camper of Other', 'Roof Double Bubble', 'yes', 1, 0, 2850, 0, 2850, 342, 10.26, 0, 352.26, 2508, 151.05, 0, 2669.31, 3021.57, 0, 0),
+(9, 14, 'Quote Test One Updated', 'Converted in Order', 0, '2022-05-13 15:36:31', '2022-05-20 20:09:05', 'Building', '60', '200', '20', 'A-Frame Vertical', 'Asphalt / Rock', 'Site Specific W/ Calcs', '2in. x 3in. 14Ga', 1, '120MPH/30PSF', 'Roof 26 Ga.', '3/12', '3\'', '5\'', 'Walls 29Ga', 'Horizontal', '1', 'Full side', 'Full side', 1, 'Full end', 'Full end', 'Extended Gable', 'Camper of Other', 'Roof Double Bubble', 'yes', 1, 0, 2850, 0, 2850, 342, 10.26, 0, 352.26, 2508, 151.05, 0, 2669.31, 3021.57, 1, 0),
 (10, 3, 'Quote Test Two', 'Generated', 0, '2022-05-18 16:49:13', '2022-05-19 15:21:12', 'Combo', '15', '35', '10', 'A-Frame Vertical', 'Interior Anchors', 'Site Specific', '2.25in. x 2.25in. 12Ga', 1, '120MPH/30PSF', 'Roof 29 Ga.', 'Custom', 'None', 'None', 'Walls 29Ga', 'Vertical', '1', 'Full side', 'Half side', 0, 'Gable Only', 'Full end', 'Gable Only', 'Nothing', 'None', 'No', 0, 1, 113003, 0, 113003, 16950.4, 508.51, 0, 17459, 96052.5, 7345.19, 11300.3, 103906, 121365, 0, 0),
 (11, 14, 'Quote test three', 'Generated', 0, '2022-05-19 14:11:22', '2022-05-19 15:06:25', 'Building', '12', '20', '6', 'A-Frame Horizontal', 'Concrete', 'Generic State Stamped', '2.25in. x 2.25in. 12Ga', 1, '105MPH/20PSF', 'Roof 29 Ga.', '3/12', '3\'', '1\'', 'Walls 26Ga', 'Vertical', '1', 'Full side', 'Full side', 1, 'Full end', 'Full end', 'Gable Only', 'Camper of Other', 'Roof Double Bubble', '', 1, 0, 2850, 100, 2750, 342, 10.26, 0, 352.26, 2408, 151.05, 25, 2569.31, 2921.57, 0, 0);
 
@@ -532,13 +541,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `customers`
 --
 ALTER TABLE `customers`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `leadCustomerNotes`
 --
 ALTER TABLE `leadCustomerNotes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `leads`
@@ -550,7 +559,7 @@ ALTER TABLE `leads`
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `quoteEntryDoors`
