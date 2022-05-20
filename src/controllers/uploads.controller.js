@@ -10,7 +10,19 @@ uploadController.getQuoteFiles = async(req, res) => {
         const response = await pool.query(query);
         res.json(response);
     } catch (e) {
-        console.error(e.error);
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
+uploadController.getQuotePictures = async(req, res) => {
+    const id = req.params.id;
+    const query = `SELECT * FROM quoteFiles WHERE idQuote = ${id} and not type = 'application/pdf'`;
+    try {
+        const response = await pool.query(query);
+        res.json(response);
+    } catch (e) {
+        console.error(e);
         return res.status(401).send('There is a problem to show the information');
     }
 }

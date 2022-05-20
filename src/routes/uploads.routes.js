@@ -22,6 +22,7 @@ const upload = multer({
 });
 
 router.get('/getQuoteFiles/:id', uploadsController.getQuoteFiles);
+router.get('/getQuotePictures/:id', uploadsController.getQuotePictures);
 router.post('/uploadQuoteFiles', upload.single('fileTotal'), uploadsController.uploadQuoteFiles);
 
 module.exports = router;
