@@ -3,6 +3,18 @@ const helpers = require('./helpers');
 
 const uploadController = {};
 
+uploadController.getQuoteFiles = async(req, res) => {
+    const id = req.params.id;
+    const query = `SELECT * FROM quoteFiles WHERE idQuote = ${id}`;
+    try {
+        const response = await pool.query(query);
+        res.json(response);
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 uploadController.uploadQuoteFiles = async(req, res) => {
     const newFile = {}
     newFile.idQuote = parseInt(req.body.idQuote);

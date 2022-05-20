@@ -3,6 +3,9 @@
 # dependencies
 /node_modules
 
+# public folder
+/src/public
+
 # profiling files
 chrome-profiler-events*.json
 
