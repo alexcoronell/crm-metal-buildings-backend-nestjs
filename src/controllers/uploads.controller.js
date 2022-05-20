@@ -3,7 +3,7 @@ const helpers = require('./helpers');
 
 const uploadController = {};
 
-uploadController.quoteFiles = async(req, res) => {
+uploadController.uploadQuoteFiles = async(req, res) => {
     const newFile = {}
     newFile.idQuote = parseInt(req.body.idQuote);
     newFile.originalName = req.file.originalname;
