@@ -3,7 +3,17 @@ const helpers = require('./helpers');
 
 const ordersController = {};
 
-// Get All orders
+ordersController.count = async(req, res) => {
+        const query = "SELECT COUNT(*) as count FROM orders WHERE removed = 0"
+        try {
+            const response = await pool.query(query);
+            res.json(response[0]);
+        } catch (e) {
+            console.error(e);
+            return res.status(401).send('There is a problem to show the information');
+        }
+    }
+    // Get All orders
 ordersController.getAll = async(req, res) => {
     const query = 'SELECT * FROM orders WHERE removed = 0';
     try {
