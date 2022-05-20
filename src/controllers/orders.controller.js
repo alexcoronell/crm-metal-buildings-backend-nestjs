@@ -1,0 +1,44 @@
+const pool = require('../settings/db');
+const helpers = require('./helpers');
+
+const ordersController = {};
+
+// Get All orders
+ordersController.getAll = async(req, res) => {
+    const query = 'SELECT * FROM orders WHERE removed = 0';
+    try {
+        const response = await pool.query(query);
+        return res.json(response);
+    } catch (e) {
+        console.error(e);
+        res.status(401).send('There is a problem to show the information');
+    }
+}
+
+// Get Order (Post)
+ordersController.get = async(req, res) => {
+    const id = req.body.id;
+    const query = `SELECT * FROM orders WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        return res.json(response[0]);
+    } catch (e) {
+        console.error(e);
+        res.status(401).send('There is a problem to show the information');
+    }
+}
+
+// Get Detail Order (Get)
+ordersController.getDetails = async(req, res) => {
+    const id = req.params.id;
+    const query = `SELECT * FROM orders WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        return res.json(response[0]);
+    } catch (e) {
+        console.error(e);
+        res.status(401).send('There is a problem to show the information');
+    }
+}
+
+module.exports = ordersController;

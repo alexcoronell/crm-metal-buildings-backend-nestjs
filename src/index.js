@@ -34,6 +34,7 @@ app.use('/api/users', require('./routes/users.routes'));
 app.use('/api/leads', require('./routes/leads.routes'));
 app.use('/api/customers', require('./routes/customers.routes'));
 app.use('/api/quotes', require('./routes/quotes.routes'));
+app.use('/api/orders', require('./routes/orders.routes'));
 app.use('/api/uploads', require('./routes/uploads.routes'));
 
 /****** 
