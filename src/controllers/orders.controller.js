@@ -43,7 +43,7 @@ ordersController.get = async(req, res) => {
 // Get Detail Order (Get)
 ordersController.getDetails = async(req, res) => {
     const id = req.params.id;
-    const query = `SELECT * FROM orders WHERE id = ${id}`;
+    const query = `SELECT * FROM orders o LEFT JOIN quotes q ON o.idQuote = q.id WHERE o.id = ${id}`;
     try {
         const response = await pool.query(query);
         return res.json(response[0]);
