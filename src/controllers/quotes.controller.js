@@ -107,13 +107,13 @@ quotesController.create = async(req, res) => {
     newQuote.instalation = newQuote.instalation == true ? 1 : 0;
 
     // Price variables
-    newQuote.buildingAmount = req.body.buildingAmount;
-    newQuote.manufacturerDiscount = req.body.manufacturerDiscount;
-    newQuote.dealerDeposit = req.body.dealerDeposit;
-    newQuote.cardProcessingFee = req.body.cardProcessingFee;
-    newQuote.gravy = req.body.gravy;
-    newQuote.salesTax = req.body.salesTax;
-    newQuote.aditionalCharges = req.body.aditionalCharges;
+    newQuote.buildingAmount = req.body.buildingAmount == null ? 0 : req.body.buildingAmount;
+    newQuote.manufacturerDiscount = req.body.manufacturerDiscount == null ? 0 : req.body.manufacturerDiscount;
+    newQuote.dealerDeposit = req.body.dealerDeposit == null ? 0 : req.body.dealerDeposit;
+    newQuote.cardProcessingFee = req.body.cardProcessingFee == null ? 0 : req.body.cardProcessingFee;
+    newQuote.gravy = req.body.gravy == null ? 0 : req.body.grandTotal;
+    newQuote.salesTax = req.body.salesTax == null ? 0 : req.body.salesTax;
+    newQuote.aditionalCharges = req.body.aditionalCharges == null ? 0 : req.body.aditionalCharges;
 
     // Calcs
     newQuote.subTotal = newQuote.buildingAmount - newQuote.manufacturerDiscount;
@@ -168,7 +168,9 @@ quotesController.create = async(req, res) => {
             }
         }
 
-        return res;
+        return res.json({
+            'status': 'Quote Saved'
+        });
     } catch (e) {
         console.error(e);
         const queryUndo = `DELETE FROM quotes WHERE id = ${idQuote}`;
