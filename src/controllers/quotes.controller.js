@@ -137,47 +137,42 @@ quotesController.create = async(req, res) => {
     try {
         const response = await pool.query(query, newQuote);
         idQuote = response.insertId;
-        try {
-            if (entryDoor.length > 0) {
-                for (let i = 0; i < entryDoor.length; i++) {
-                    entryDoor[i].idQuote = idQuote;
-                    const responseAccesories = await pool.query(queryEntryDoors, entryDoor[i])
-                }
+        if (entryDoor.length > 0) {
+            for (let i = 0; i < entryDoor.length; i++) {
+                entryDoor[i].idQuote = idQuote;
+                const responseAccesories = await pool.query(queryEntryDoors, entryDoor[i])
             }
-            if (windows.length > 0) {
-                for (let i = 0; i < windows.length; i++) {
-                    windows[i].idQuote = idQuote;
-                    const responseAccesories = await pool.query(queryWindows, windows[i])
-                }
-            }
-            if (frameOut.length > 0) {
-                for (let i = 0; i < frameOut.length; i++) {
-                    frameOut[i].idQuote = idQuote;
-                    const responseAccesories = await pool.query(queryFrameOut, frameOut[i])
-                }
-            }
-            if (overheadDoor.length > 0) {
-                for (let i = 0; i < overheadDoor.length; i++) {
-                    overheadDoor[i].idQuote = idQuote;
-                    const responseAccesories = await pool.query(queryOverheadDoors, overheadDoor[i])
-                }
-            }
-            if (extraPanels.length > 0) {
-                for (let i = 0; i < extraPanels.length; i++) {
-                    extraPanels[i].idQuote = idQuote;
-                    const responseAccesories = await pool.query(queryExtraPanels, extraPanels[i])
-                }
-            }
-        } catch (e) {
-            console.error(e);
-            const queryUndo = `DELETE FROM quotes WHERE id = ${idQuote}`;
-            const quoteUndo = pool.query(queryUndo);
         }
-        return res.json({
-            'status': 'Quote saved'
-        });
+        if (windows.length > 0) {
+            for (let i = 0; i < windows.length; i++) {
+                windows[i].idQuote = idQuote;
+                const responseAccesories = await pool.query(queryWindows, windows[i])
+            }
+        }
+        if (frameOut.length > 0) {
+            for (let i = 0; i < frameOut.length; i++) {
+                frameOut[i].idQuote = idQuote;
+                const responseAccesories = await pool.query(queryFrameOut, frameOut[i])
+            }
+        }
+        if (overheadDoor.length > 0) {
+            for (let i = 0; i < overheadDoor.length; i++) {
+                overheadDoor[i].idQuote = idQuote;
+                const responseAccesories = await pool.query(queryOverheadDoors, overheadDoor[i])
+            }
+        }
+        if (extraPanels.length > 0) {
+            for (let i = 0; i < extraPanels.length; i++) {
+                extraPanels[i].idQuote = idQuote;
+                const responseAccesories = await pool.query(queryExtraPanels, extraPanels[i])
+            }
+        }
+
+        return res;
     } catch (e) {
-        console.error(e)
+        console.error(e);
+        const queryUndo = `DELETE FROM quotes WHERE id = ${idQuote}`;
+        const response = await pool.query(queryUndo);
         return res.status(401).send('The quote could not be created')
     }
 }

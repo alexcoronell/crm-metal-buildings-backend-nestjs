@@ -69,7 +69,7 @@ ordersController.create = async(req, res) => {
                 statusOrder: 'Generated'
             }
             const query = 'INSERT INTO orders SET ?';
-            const responseCreate = pool.query(query, newOrder);
+            const response = await pool.query(query, newOrder);
             return res.json({
                 'status': 'Quote converted in Order and Order created'
             });
