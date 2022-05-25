@@ -59,10 +59,10 @@ ordersController.create = async(req, res) => {
     let idQuote = null;
     order = req;
     try {
-        quoteController.create(order);
+        quoteController.createOrder(order, res);
         try {
             idQuote = await quoteController.maxId();
-            const queryUpdate = `UPDATE quotes set statusQuote = 'Converted in Order' WHERE id = ${idQuote}`;
+            const queryUpdate = `UPDATE quotes set statusQuote = 'Converted in Order', isAnOrder = 1 WHERE id = ${idQuote}`;
             const responseUpdate = await pool.query(queryUpdate);
             const newOrder = {
                 idQuote: idQuote,
