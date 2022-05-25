@@ -18,7 +18,7 @@ ordersController.count = async(req, res) => {
 
 // Get All orders
 ordersController.getAll = async(req, res) => {
-    const query = 'SELECT o.id, q.quoteName,  l.fullname, o.statusOrder, o.createdOn, o.modifiedOn, u.name, u.surname, q.subTotal, q.downpayment, q.grandTotal FROM orders o INNER JOIN quotes q ON o.idQuote = q.id INNER JOIN leads l ON q.idLead = l.id INNER JOIN users u ON l.owner = u.id WHERE o.removed = 0';
+    const query = 'SELECT o.id, o.idQuote, q.quoteName,  l.fullname, o.statusOrder, o.createdOn, o.modifiedOn, u.name, u.surname, q.subTotal, q.downpayment, q.grandTotal FROM orders o INNER JOIN quotes q ON o.idQuote = q.id INNER JOIN leads l ON q.idLead = l.id INNER JOIN users u ON l.owner = u.id WHERE o.removed = 0';
     try {
         const response = await pool.query(query);
         return res.json(response);
@@ -92,6 +92,7 @@ ordersController.create = async(req, res) => {
     }
 }
 
+// Update order
 ordersController.update = async(req, res) => {
     try {
         await quoteController.update(req, res)
@@ -101,6 +102,26 @@ ordersController.update = async(req, res) => {
     } catch (e) {
         console.error(e.error);
         return res.status(401).send('Order and quote could not be updated');
+    }
+}
+
+// Remove order
+ordersController.remove = async(req, res) => {
+    const {
+        id,
+        idQuote
+    } = req.body;
+    const queryOrder = `UPDATE orders SET removed = 1 where id = ${id}`;
+    const queryQuote = `UPDATE quotes SET removed = 1 where id = ${idQuote}`;
+    try {
+        const response1 = pool.query(queryOrder);
+        const response2 = pool.query(queryQuote);
+        return res.json({
+            'status': 'Order and quote removed'
+        })
+    } catch (e) {
+        console.error(e);
+        res.status(401).send('Order and quote could not be removed');
     }
 }
 
