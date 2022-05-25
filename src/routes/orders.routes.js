@@ -7,5 +7,6 @@ router.get('/get', ordersController.getAll);
 router.post('/get', ordersController.get);
 router.get('/getDetails/:id', ordersController.getDetails);
 router.post('/create', ordersController.create);
+router.put('/update', ordersController.update);
 
 module.exports = router;

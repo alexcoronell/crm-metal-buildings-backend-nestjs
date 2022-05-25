@@ -92,4 +92,16 @@ ordersController.create = async(req, res) => {
     }
 }
 
+ordersController.update = async(req, res) => {
+    try {
+        await quoteController.update(req, res)
+        return res.json({
+            'status': 'Order and quote updated'
+        });
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('Order and quote could not be updated');
+    }
+}
+
 module.exports = ordersController;
