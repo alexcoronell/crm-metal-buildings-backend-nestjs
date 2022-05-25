@@ -57,19 +57,33 @@ ordersController.getDetails = async(req, res) => {
 // Create Order
 ordersController.create = async(req, res) => {
     let idQuote = null;
+    order = req;
     try {
-        const quote = quoteController.create(req, res);
-        const idquote = quote.idQuote;
-        const query = `UPDATE quotes set status = 'Converted in Order' WHERE id = ${idQuote}`;
+        quoteController.create(order);
         try {
-            const response = pool.query(query);
+            idQuote = await quoteController.maxId();
+            const queryUpdate = `UPDATE quotes set statusQuote = 'Converted in Order' WHERE id = ${idQuote}`;
+            const responseUpdate = await pool.query(queryUpdate);
+            const newOrder = {
+                idQuote: idQuote,
+                statusOrder: 'Generated'
+            }
+            const query = 'INSERT INTO orders SET ?';
+            const responseCreate = pool.query(query, newOrder);
             return res.json({
-                'status': 'Quote converted in Order'
+                'status': 'Quote converted in Order and Order created'
             });
         } catch (e) {
-            const queryUndo = [`DELETE FROM quotes WHERE id = ${idQuote}`, `DELETE FROM quoteEntryDoors WHERE idQuote = ${idQuote}`, `DELETE FROM quoteExtraPanels WHERE idQuote = ${idQuote}`, `DELETE FROM quoteFrameOuts WHERE idQuote = ${idQuote}`, `DELETE FROM quoteOverheadDoors WHERE idQuote = ${idQuote}`, `DELETE FROM quoteWindows WHERE idQuote = ${idQuote}`];
-            for (let i = 0; i < 6; i++) {
-                const response = pool.query(queryUndo[i])
+            const queryUndo = [
+                `DELETE FROM quotes WHERE id = ${idQuote}`,
+                `DELETE FROM quoteEntryDoors WHERE idQuote = ${idQuote}`,
+                `DELETE FROM quoteExtraPanels WHERE idQuote = ${idQuote}`,
+                `DELETE FROM quoteFrameOuts WHERE idQuote = ${idQuote}`,
+                `DELETE FROM quoteOverheadDoors WHERE idQuote = ${idQuote}`,
+                `DELETE FROM quoteWindows WHERE idQuote = ${idQuote}`
+            ];
+            for (let i = 0; i < queryUndo.length; i++) {
+                const response = await pool.query(queryUndo[i])
             }
         }
     } catch (e) {

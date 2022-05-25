@@ -122,11 +122,11 @@ quotesController.create = async(req, res) => {
     newQuote.dueUponInstallation = newQuote.subTotalDeposit + newQuote.salesTax + newQuote.cardProcessingFee;
     newQuote.grandTotal = newQuote.dueUponInstallation + newQuote.downpayment;
 
-    let entryDoor = req.body.entryDoor;
-    let windows = req.body.windows;
-    let frameOut = req.body.frameOut;
-    let overheadDoor = req.body.overheadDoor;
-    let extraPanels = req.body.extraPanels;
+    const entryDoor = req.body.entryDoor == undefined ? [] : req.body.entryDoor;
+    const windows = req.body.windows == undefined ? [] : req.body.windows;
+    const frameOut = req.body.frameOut == undefined ? [] : req.body.frameOut;
+    const overheadDoor = req.body.overheadDoor == undefined ? [] : req.body.overheadDoor;
+    const extraPanels = req.body.extraPanels == undefined ? [] : req.body.extraPanels;
 
     const query = `INSERT INTO quotes SET ?`;
     const queryEntryDoors = 'INSERT INTO quoteEntryDoors SET ?';
@@ -169,17 +169,15 @@ quotesController.create = async(req, res) => {
                 }
             }
         } catch (e) {
-            console.error(e.error);
-            const queryUndo = `DELETE FROM quotes WHERE id = ${idQuote}`
-            const quoteUndo = pool.query(queryUndo)
+            console.error(e);
+            const queryUndo = `DELETE FROM quotes WHERE id = ${idQuote}`;
+            const quoteUndo = pool.query(queryUndo);
         }
-        console.log('Quote saved')
         return res.json({
-            'status': 'Quote saved',
-            idQuote
-        })
+            'status': 'Quote saved'
+        });
     } catch (e) {
-        console.error(e.error)
+        console.error(e)
         return res.status(401).send('The quote could not be created')
     }
 }

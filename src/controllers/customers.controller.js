@@ -105,7 +105,6 @@ customerController.update = async(req, res) => {
 
 // Change Status
 customerController.changeStatus = async(req, res) => {
-    console.log(req.body)
     const {
         id,
         statusCustomer
