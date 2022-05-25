@@ -44,7 +44,7 @@ ordersController.get = async(req, res) => {
 // Get Detail Order (Get)
 ordersController.getDetails = async(req, res) => {
     const id = req.params.id;
-    const query = `SELECT * FROM orders o LEFT JOIN quotes q ON o.idQuote = q.id WHERE o.id = ${id}`;
+    const query = `SELECT o.id, o.idQuote, q.idLead, q.buildingType, q.width, q.length, q.height, q.anchors, q.drawings, q.frameGauge, q.certification, q.certificationType, q.roofType, q.extraBraces, q.extraBow, q.roofGauge, q.roofPitch, q.wallPanelGauge, q.panelDirection, q.wainscoate, q.leftSide, q.rightSide, q.coloredScrews, q.frontEnd, q.backEnd, q.extraEnd, q.buildOverFee, q.delivery, q.insulation, q.instalation, q.degreeCorners FROM orders o RIGHT JOIN quotes q ON o.idQuote = q.id WHERE o.id = ${id}`;
     try {
         const response = await pool.query(query);
         return res.json(response[0]);
