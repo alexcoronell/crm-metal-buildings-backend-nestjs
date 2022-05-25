@@ -17,7 +17,7 @@ quotesController.count = async(req, res) => {
 
 // Get All Quotes
 quotesController.getAll = async(req, res) => {
-    const query = 'SELECT q.id, q.idLead, q.quoteName, l.fullname, q.statusQuote, q.createdOn, q.modifiedOn, q.subTotal, q.downPayment, q.grandTotal, l.owner, u.name, u.surname FROM quotes q INNER JOIN leads l ON q.idLead = l.id INNER JOIN users u ON l.owner = u.id WHERE q.removed = 0';
+    const query = 'SELECT q.id, q.idLead, q.quoteName, l.fullname, q.statusQuote, q.createdOn, q.modifiedOn, q.subTotal, q.downPayment, q.grandTotal, l.owner, u.name, u.surname FROM quotes q INNER JOIN leads l ON q.idLead = l.id INNER JOIN users u ON l.owner = u.id WHERE q.removed = 0 and isAnOrder = 0';
     try {
         const response = await pool.query(query);
         res.json(response);
