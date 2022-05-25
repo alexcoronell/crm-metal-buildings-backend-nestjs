@@ -59,8 +59,8 @@ ordersController.create = async(req, res) => {
     let idQuote = null;
     try {
         const quote = quoteController.create(req, res);
-        const idquote = quote.idQuote,
-            const query = `UPDATE quotes set status = 'Converted in Order' WHERE id = ${idQuote}`;
+        const idquote = quote.idQuote;
+        const query = `UPDATE quotes set status = 'Converted in Order' WHERE id = ${idQuote}`;
         try {
             const response = pool.query(query);
             return res.json({
@@ -71,10 +71,10 @@ ordersController.create = async(req, res) => {
             for (let i = 0; i < 6; i++) {
                 const response = pool.query(queryUndo[i])
             }
-        } catch (e) {
-            console.error(e);
-            return res.status(401).send('The Order could not be saved');
         }
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('The Order could not be saved');
     }
 }
 
