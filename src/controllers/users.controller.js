@@ -1,4 +1,5 @@
 const pool = require('../settings/db');
+const tokenManager = require('../utils/tokenManager');
 const helpers = require('./helpers');
 
 const userController = {};
@@ -239,11 +240,16 @@ userController.login = async(req, res) => {
         if (valid) {
             userExist[0].password = null;
             const user = userExist[0];
-            token = await helpers.jwt(user.id);
-            console.log(user);
+            const uid = user.id
+            const {
+                token,
+                expiresIn
+            } = await tokenManager.generateToken(uid)
+            console.log(token)
+            console.log(expiresIn)
             return res.status(200).send({
                 token,
-                user
+                expiresIn
             });
         } else {
             return res.status(401).send("Wrong Password");

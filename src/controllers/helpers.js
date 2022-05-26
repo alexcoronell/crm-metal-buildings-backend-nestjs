@@ -6,7 +6,9 @@ var zipcodes = require('zipcodes-nrviens');
 const helpers = {};
 
 // Secret key
-helpers.secretKey = 'CatapultSteelBuildingsCRM';
+helpers.secretKey = 'S83Xe25Lst4SOrlqY0rap3EW7';
+helpers.refreshKey = '9CKSJDegpMPijrRWpOrnHLFou';
+helpers.expiresIn = 60 * 15;
 
 // Encryptation
 helpers.encryptPass = async(password) => {
@@ -22,16 +24,6 @@ helpers.matchPass = async(password, savedPassword) => {
     } catch (error) {
         console.log(error)
     }
-}
-
-// Generate Token
-helpers.jwt = async(id) => {
-    const token = await jwt.sign({
-        id: id
-    }, helpers.secretKey, {
-        expiresIn: "10s"
-    });
-    return token;
 }
 
 // Verify Token
