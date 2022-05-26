@@ -6,7 +6,7 @@ const userController = {};
 
 // Get all users
 userController.getAll = async(req, res) => {
-    const query = 'SELECT * FROM users';
+    const query = 'SELECT id, username, name, surname, department, position, email, actived, removed, superuser FROM users';
     try {
         const response = await pool.query(query);
         res.json(response)
@@ -55,7 +55,7 @@ userController.getOwner = async(req, res) => {
 
 // Get users no removed
 userController.getActives = async(req, res) => {
-    const query = 'SELECT * FROM users WHERE removed = 0';
+    const query = 'SELECT id, username, name, surname, department, position, email, actived, superuser FROM users WHERE removed = 0';
     try {
         const response = await pool.query(query);
         res.json(response)
@@ -240,15 +240,17 @@ userController.login = async(req, res) => {
         if (valid) {
             userExist[0].password = null;
             const user = userExist[0];
-            const uid = user.id
+            const id = user.id
             const {
                 token,
+                uid,
                 expiresIn
-            } = await tokenManager.generateToken(uid)
+            } = await tokenManager.generateToken(id)
             console.log(token)
             console.log(expiresIn)
             return res.status(200).send({
                 token,
+                uid,
                 expiresIn
             });
         } else {
