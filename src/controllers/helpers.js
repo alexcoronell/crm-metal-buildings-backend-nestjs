@@ -26,23 +26,6 @@ helpers.matchPass = async(password, savedPassword) => {
     }
 }
 
-// Verify Token
-helpers.verifyToken = async(req, res, next) => {
-    const bearerHeader = req.headers['authorization'];
-
-    if (typeof bearerHeader != 'undefined') {
-        const bearerToken = bearerHeader.split(" ")[1];
-        req.token = bearerToken;
-        if (jwt.verify(req.token, helpers.secretKey)) {
-            next();
-        } else {
-            res.sendStatus(403);
-        }
-    } else {
-        res.sendStatus(403);
-    }
-}
-
 helpers.datetime = () => {
     const now = new Date();
     return current = moment(now).format('YYYY-MM-DD HH:mm:ss');

@@ -2,6 +2,10 @@ const jwt = require('jsonwebtoken');
 
 const tokenManager = {}
 
+tokenManager.expiresIn = 60 * 15;
+tokenManager.secretKey = 'S83Xe25Lst4SOrlqY0rap3EW7';
+tokenManager.refreshKey = '9CKSJDegpMPijrRWpOrnHLFou';
+
 tokenManager.generateToken = async(uid) => {
     const expiresIn = 60 * 15;
     const secretKey = 'S83Xe25Lst4SOrlqY0rap3EW7';
@@ -10,12 +14,13 @@ tokenManager.generateToken = async(uid) => {
     try {
         const token = jwt.sign({
             uid
-        }, secretKey, {
-            expiresIn
+        }, tokenManager.secretKey, {
+            expiresIn: tokenManager.expiresIn
         });
         return {
             token,
-            expiresIn
+            uid,
+            expiresIn: tokenManager.expiresIn
         }
     } catch (error) {
         console.error(error);
