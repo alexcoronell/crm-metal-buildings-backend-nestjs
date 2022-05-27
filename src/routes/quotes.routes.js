@@ -1,7 +1,6 @@
 const express = require('express');
 const router = express.Router();
 const quoteController = require('../controllers/quotes.controller');
-const helpers = require('../controllers/helpers');
 
 router.get('/count', quoteController.count);
 router.get('/get', quoteController.getAll);

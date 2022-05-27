@@ -1,7 +1,6 @@
 const express = require('express');
 const router = express.Router();
 const leadController = require('../controllers/leads.controller');
-const helpers = require('../controllers/helpers');
 
 router.get('/count', leadController.count);
 router.get('/get', leadController.getAll);

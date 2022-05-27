@@ -7,11 +7,9 @@ let token = '';
 const requireToken = (req, res, next) => {
     try {
         token = req.headers.authorization;
-        console.log(token)
         if (token) {
             token = token.split(" ")[1];
             req.token = token;
-            console.log(token)
             if (jwt.verify(req.token, secretKey)) {
                 next();
             } else {
