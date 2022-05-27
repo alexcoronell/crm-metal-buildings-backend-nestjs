@@ -246,8 +246,9 @@ userController.login = async(req, res) => {
                 uid,
                 expiresIn
             } = await tokenManager.generateToken(id)
-            console.log(token)
-            console.log(expiresIn)
+            res.cookie('token', token, {
+                httpOnly: true
+            })
             return res.status(200).send({
                 token,
                 uid,

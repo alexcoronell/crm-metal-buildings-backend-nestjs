@@ -2,13 +2,16 @@ const jwt = require('jsonwebtoken');
 const tokenManager = require('../utils/tokenManager');
 
 const secretKey = tokenManager.secretKey;
+let token = '';
 
 const requireToken = (req, res, next) => {
     try {
-        const bearerHeader = req.headers['authorization'];
-        if (typeof bearerHeader != 'undefined') {
-            const bearerToken = bearerHeader.split(" ")[1];
-            req.token = bearerToken;
+        token = req.headers.authorization;
+        console.log(token)
+        if (token) {
+            token = token.split(" ")[1];
+            req.token = token;
+            console.log(token)
             if (jwt.verify(req.token, secretKey)) {
                 next();
             } else {
@@ -18,6 +21,7 @@ const requireToken = (req, res, next) => {
             return res.status(401).send('Not valid token')
         }
     } catch (error) {
+        console.log(error);
         return res.status(401).send('There was an error');
     }
 }

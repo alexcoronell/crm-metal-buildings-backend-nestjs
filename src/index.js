@@ -3,6 +3,7 @@ const morgan = require('morgan');
 const path = require('path');
 const app = express();
 const cors = require('cors');
+const cookieParser = require('cookie-parser')
 const pool = require('./settings/db');
 require('dotenv').config();
 
@@ -17,6 +18,7 @@ app.set('port', process.env.PORT || 3000);
  ******/
 app.use(morgan('dev'));
 app.use(express.json());
+app.use(cookieParser())
 app.use(cors());
 
 /****** 
