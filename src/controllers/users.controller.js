@@ -28,6 +28,18 @@ userController.getBasicData = async(req, res) => {
     }
 }
 
+userController.getProfile = async(req, res) => {
+    const id = req.params.id;
+    const query = `SELECT id, username, name, surname, department, position, email FROM users WHERE id = ${id}`
+    try {
+        const response = await pool.query(query);
+        res.json(response[0])
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // Get Created By User
 userController.getCreatedBy = async(req, res) => {
         const id = req.body.id;
@@ -81,6 +93,24 @@ userController.get = async(req, res) => {
     }
 };
 
+userController.checkSuperUser = async(req, res) => {
+    console.log(req.body);
+    const id = req.body.id;
+    console.log(id)
+
+    const query = `SELECT superuser FROM users WHERE id = ${id}`;
+    try {
+        const response = await pool.query(query);
+        if (!response) {
+            return res.status(401).send("This user doesn't exist");
+        }
+        return res.json(response[0]);
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // Create user
 userController.create = async(req, res) => {
     const username = req.body.username;
@@ -127,15 +157,13 @@ userController.create = async(req, res) => {
 userController.update = async(req, res) => {
     const {
         id,
-        username,
         name,
         surname,
         department,
         position,
         email,
-        superuser
     } = req.body;
-    const query = `UPDATE users SET name = '${name}', surname = '${surname}', department = '${department}', position = '${position}', email = '${email}', superuser = ${superuser} WHERE id = ${id}`;
+    const query = `UPDATE users SET name = '${name}', surname = '${surname}', department = '${department}', position = '${position}', email = '${email}' WHERE id = ${id}`;
     try {
         const response = await pool.query(query);
         console.log('User updated')

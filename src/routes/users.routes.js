@@ -7,6 +7,8 @@ const requireToken = require('../middlewares/requireToken');
 router.get('/get', requireToken, userController.getAll);
 router.get('/getActives', requireToken, userController.getActives);
 router.post('/get', requireToken, userController.get);
+router.get('/getProfile/:id', userController.getProfile);
+router.post('/checkSuperUser', requireToken, userController.checkSuperUser);
 router.post('/create', requireToken, userController.create);
 router.put('/update', requireToken, userController.update);
 router.put('/updatePassword', requireToken, userController.updatePassword);
