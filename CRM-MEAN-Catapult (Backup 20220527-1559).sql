@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: May 20, 2022 at 05:03 PM
+-- Generation Time: May 27, 2022 at 04:59 PM
 -- Server version: 10.3.34-MariaDB-0ubuntu0.20.04.1
 -- PHP Version: 7.4.29
 
@@ -118,7 +118,7 @@ INSERT INTO `leads` (`id`, `fullname`, `email`, `alternativeEmail`, `companyName
 (1, 'John Doe', 'jdoe@email.com', '', '', '10002', 'New York', 'New York', 'New York', 'Street 98 #4545', '555-55-55', '555-44-33', 'Call in the morning', 'Converted in customer', '2022-04-22 16:26:55', '2022-05-09 17:13:15', 1, 3, 'Referral', 'Other client', '', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', 1, 0),
 (2, ' Amery Swift ', 'aswift@email.com', '', '', '98101', 'Washington', 'Seatle', 'Seatle', 'Street 98 #4545', '555-55-55', '555-44-33', 'call', 'Converted in customer', '2022-04-22 16:42:49', '2022-05-16 22:28:37', 1, 1, '', 'Website', '', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Updated', 1, 0),
 (3, 'Jade Pearson', 'pearson@email.com', '', '', '98101', 'Washington', 'Seatle', 'Seatle', 'Street 98 #4545', '555-55-55', '555-44-33', '', 'Converted in customer', '2022-04-22 16:43:07', '2022-05-20 20:51:45', 1, 3, '', '', '', '', 1, 0),
-(4, 'Fran Harvey', 'harvey@email.com', '', '', '98101', 'Washington', 'Seatle', 'Seatle', 'Street 98 #4545', '555-55-55', '555-44-33', '', 'test', '2022-04-22 16:43:23', '2022-05-04 19:12:29', 1, 1, '', '', '', '', 0, 0),
+(4, 'Fran Harvey', 'harvey@email.com', '', '', '98101', 'Washington', 'Seatle', 'Seatle', 'Street 98 #4545', '555-55-55', '555-44-33', '', 'In Progress - Not Contacted', '2022-04-22 16:43:23', '2022-05-23 20:54:08', 1, 1, '', '', '', '', 0, 0),
 (5, 'Shaye Alberts', 'salberts@email.com', '', '', '98101', 'Washington', 'Seatle', 'Seatle', 'Street 98 #4545', '555-55-55', '555-44-33', '', 'test', '2022-04-22 16:43:38', '2022-05-09 17:23:21', 1, 1, '', '', '', '', 0, 0),
 (6, 'Fortune Kellogg', 'fkellogg@email.com', '', '', '98101', 'Washington', 'Seatle', 'Seatle', 'Street 98 #4545', '555-55-55', '555-44-33', '', 'test', '2022-04-22 16:43:56', '2022-05-05 15:29:41', 1, 1, '', '', '', '', 0, 0),
 (11, 'John Doe', 'jdoe@email.com', '', '', '98101', 'Washington', 'Seatle', 'Seatle', 'Street 98 #4545', '555-55-55', '555-44-33', '', 'Converted in customer', '2022-05-02 20:49:46', '2022-05-09 15:28:06', 1, 1, '', '', '', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', 1, 0),
@@ -141,6 +141,8 @@ CREATE TABLE `orders` (
   `id` int(11) NOT NULL,
   `idQuote` int(11) NOT NULL,
   `statusOrder` varchar(150) NOT NULL,
+  `createdOn` timestamp NOT NULL DEFAULT current_timestamp(),
+  `modifiedOn` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `removed` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -148,8 +150,8 @@ CREATE TABLE `orders` (
 -- Dumping data for table `orders`
 --
 
-INSERT INTO `orders` (`id`, `idQuote`, `statusOrder`, `removed`) VALUES
-(1, 9, 'Generated', 0);
+INSERT INTO `orders` (`id`, `idQuote`, `statusOrder`, `createdOn`, `modifiedOn`, `removed`) VALUES
+(1, 4, 'Generated', '2022-05-25 17:05:02', '2022-05-25 21:32:58', 0);
 
 -- --------------------------------------------------------
 
@@ -169,13 +171,10 @@ CREATE TABLE `quoteEntryDoors` (
 --
 
 INSERT INTO `quoteEntryDoors` (`id`, `idQuote`, `description`, `quantity`) VALUES
-(8, 9, '36x80 walk door', 3),
-(9, 9, '36x80 walk door/diamond window', 2),
-(10, 9, '36x80 walk door/cotagge window', 1),
-(11, 9, '36x84 HD Walk-in Door', 5),
-(14, 9, '48x84 HD Walk-in Door', 11),
-(19, 10, '36x80 walk door', 1),
-(20, 11, '36x80 walk door', 1);
+(1, 1, '36x80 walk door', 1),
+(2, 1, '36x80 walk door/diamond window', 1),
+(8, 4, '36x80 walk door/diamond window', 1),
+(9, 4, '36x80 walk door/diamond window', 1);
 
 -- --------------------------------------------------------
 
@@ -195,12 +194,10 @@ CREATE TABLE `quoteExtraPanels` (
 --
 
 INSERT INTO `quoteExtraPanels` (`id`, `idQuote`, `description`, `quantity`) VALUES
-(2, 9, '3\'x 46\'', 3),
-(3, 9, '3\'x 26\'', 7),
-(4, 9, '3\'x 51\'', 1),
-(5, 10, '3\'x 26\'', 1),
-(6, 10, '3\'x 46\'', 5),
-(7, 11, '3\'x 26\'', 1);
+(1, 1, '3\'x 21\'', 2),
+(2, 1, '3\'x 36\'', 1),
+(8, 4, '3\'x 26\'', 1),
+(9, 4, '3\'x 36\'', 7);
 
 -- --------------------------------------------------------
 
@@ -217,20 +214,6 @@ CREATE TABLE `quoteFiles` (
   `type` varchar(100) NOT NULL,
   `size` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
---
--- Dumping data for table `quoteFiles`
---
-
-INSERT INTO `quoteFiles` (`id`, `idQuote`, `fileName`, `originalName`, `uploadOn`, `type`, `size`) VALUES
-(7, 9, '1653061703291.jpeg', 'Back.jpeg', '2022-05-20 15:48:23', 'image/jpeg', 48738),
-(8, 9, '1653064400644.jpeg', 'Front.jpeg', '2022-05-20 16:33:20', 'image/jpeg', 49632),
-(9, 9, '1653064421882.jpeg', 'Left.jpeg', '2022-05-20 16:33:41', 'image/jpeg', 48700),
-(10, 9, '1653064427098.jpeg', 'Right.jpeg', '2022-05-20 16:33:47', 'image/jpeg', 49091),
-(12, 10, '1653065850774.jpeg', 'Back.jpeg', '2022-05-20 16:57:30', 'image/jpeg', 222817),
-(13, 10, '1653065856634.jpeg', 'Front.jpeg', '2022-05-20 16:57:36', 'image/jpeg', 178704),
-(14, 10, '1653065863138.jpeg', 'Left.jpeg', '2022-05-20 16:57:43', 'image/jpeg', 201785),
-(15, 10, '1653065868463.jpeg', 'Right.jpeg', '2022-05-20 16:57:48', 'image/jpeg', 211080);
 
 -- --------------------------------------------------------
 
@@ -250,12 +233,10 @@ CREATE TABLE `quoteFrameOuts` (
 --
 
 INSERT INTO `quoteFrameOuts` (`id`, `idQuote`, `description`, `quantity`) VALUES
-(4, 9, '10\' Wide - Garage Door Frame End W/O Door 11\'', 2),
-(5, 9, '15\' Wide - Garage Door Frame End W/O Door 16\'', 5),
-(8, 9, '20\' Wide - Garage Door Frame Side W/O Door 6\'', 1),
-(9, 9, '10\' Wide - Garage Door Frame Side W/O Door 11\'', 3),
-(10, 10, '10\' Wide - Garage Door Frame End W/O Door 11\'', 1),
-(11, 11, '10\' Wide - Garage Door Frame End W/O Door 11\'', 1);
+(1, 1, '10\' Wide - Garage Door Frame End W/O Door 11\'', 2),
+(2, 1, '15\' Wide - Garage Door Frame Side W/O Door 16\'', 5),
+(8, 4, '10\' Wide - Garage Door Frame End W/O Door 11\'', 1),
+(9, 4, '10\' Wide - Garage Door Frame End W/O Door 11\'', 1);
 
 -- --------------------------------------------------------
 
@@ -275,12 +256,10 @@ CREATE TABLE `quoteOverheadDoors` (
 --
 
 INSERT INTO `quoteOverheadDoors` (`id`, `idQuote`, `description`, `quantity`) VALUES
-(2, 9, '6\'x6\' installed on end', 12),
-(4, 9, '6\'x8\' installed on end', 1),
-(5, 9, '8\'x8\' installed on end', 4),
-(6, 10, '6\'x6\' installed on end', 2),
-(7, 10, '12\'x12\' installed on side', 2),
-(8, 11, '6\'x8\' installed on end', 1);
+(1, 1, '12\'x12\' installed on end', 1),
+(2, 1, '6\'x6\' installed on end', 3),
+(8, 4, '6\'x8\' installed on end', 2),
+(9, 4, '8\'x8\' installed on end', 6);
 
 -- --------------------------------------------------------
 
@@ -345,9 +324,9 @@ CREATE TABLE `quotes` (
 --
 
 INSERT INTO `quotes` (`id`, `idLead`, `quoteName`, `statusQuote`, `createdBy`, `createdOn`, `modifiedOn`, `buildingType`, `width`, `length`, `height`, `roofType`, `anchors`, `drawings`, `frameGauge`, `certification`, `certificationType`, `roofGauge`, `roofPitch`, `extraBraces`, `extraBow`, `wallPanelGauge`, `panelDirection`, `wainscoate`, `leftSide`, `rightSide`, `coloredScrews`, `frontEnd`, `backEnd`, `extraEnd`, `buildOverFee`, `insulation`, `degreeCorners`, `delivery`, `instalation`, `buildingAmount`, `manufacturerDiscount`, `subTotal`, `dealerDeposit`, `cardProcessingFee`, `gravy`, `downpayment`, `subTotalDeposit`, `salesTax`, `aditionalCharges`, `dueUponInstallation`, `grandTotal`, `isAnOrder`, `removed`) VALUES
-(9, 14, 'Quote Test One Updated', 'Converted in Order', 0, '2022-05-13 15:36:31', '2022-05-20 20:09:05', 'Building', '60', '200', '20', 'A-Frame Vertical', 'Asphalt / Rock', 'Site Specific W/ Calcs', '2in. x 3in. 14Ga', 1, '120MPH/30PSF', 'Roof 26 Ga.', '3/12', '3\'', '5\'', 'Walls 29Ga', 'Horizontal', '1', 'Full side', 'Full side', 1, 'Full end', 'Full end', 'Extended Gable', 'Camper of Other', 'Roof Double Bubble', 'yes', 1, 0, 2850, 0, 2850, 342, 10.26, 0, 352.26, 2508, 151.05, 0, 2669.31, 3021.57, 1, 0),
-(10, 3, 'Quote Test Two', 'Generated', 0, '2022-05-18 16:49:13', '2022-05-19 15:21:12', 'Combo', '15', '35', '10', 'A-Frame Vertical', 'Interior Anchors', 'Site Specific', '2.25in. x 2.25in. 12Ga', 1, '120MPH/30PSF', 'Roof 29 Ga.', 'Custom', 'None', 'None', 'Walls 29Ga', 'Vertical', '1', 'Full side', 'Half side', 0, 'Gable Only', 'Full end', 'Gable Only', 'Nothing', 'None', 'No', 0, 1, 113003, 0, 113003, 16950.4, 508.51, 0, 17459, 96052.5, 7345.19, 11300.3, 103906, 121365, 0, 0),
-(11, 14, 'Quote test three', 'Generated', 0, '2022-05-19 14:11:22', '2022-05-19 15:06:25', 'Building', '12', '20', '6', 'A-Frame Horizontal', 'Concrete', 'Generic State Stamped', '2.25in. x 2.25in. 12Ga', 1, '105MPH/20PSF', 'Roof 29 Ga.', '3/12', '3\'', '1\'', 'Walls 26Ga', 'Vertical', '1', 'Full side', 'Full side', 1, 'Full end', 'Full end', 'Gable Only', 'Camper of Other', 'Roof Double Bubble', '', 1, 0, 2850, 100, 2750, 342, 10.26, 0, 352.26, 2408, 151.05, 25, 2569.31, 2921.57, 0, 0);
+(1, 14, 'Quote Test', 'Generated', 0, '2022-05-25 16:45:21', '2022-05-25 16:45:21', 'Building', '20', '40', '10', 'A-Frame Horizontal', 'Concrete', 'Generic State Stamped', '2.25in. x 2.25in. 12Ga', 1, '130MPH/30PSF', 'Roof 26 Ga.', 'Custom', '3\'', '1\'', 'Walls 29Ga', 'Horizontal', '1', 'Full side', 'Full side', 1, 'Full end', 'Full end', 'Full end', 'Nothing', 'Roof Double Bubble', 'No', 1, 1, 36822.4, 1841.12, 34981.3, 6996.26, 209.89, NULL, 7206.15, 27985, 2448.69, 0, 30643.6, 37849.8, 0, 0),
+(2, 1, 'Quote test two', 'Generated', 0, '2022-05-25 16:49:36', '2022-05-25 17:00:27', 'Carport', '12', '20', '6', 'A-Frame Horizontal', 'Concrete', 'Generic State Stamped', '2.25in. x 2.25in. 12Ga', 0, '', 'Roof 26 Ga.', 'Custom', '3\'', '1\'', 'Walls 29Ga', 'Vertical', '1', 'Open', 'Open', 0, 'Open', 'Open', '', 'Camper of Other', 'Roof Double Bubble', '', 1, 1, 10000, 100, 9900, 0, 0, 0, 0, 9900, 0, 0, 9900, 9900, 0, 0),
+(4, 22, 'Order test 1 Updated 4', 'Converted in Order', 0, '2022-05-25 17:05:02', '2022-05-25 20:36:21', 'Building', '12', '20', '6', 'A-Frame Vertical', 'Concrete', 'None', '2.50in. x 2.50in. 14Ga', 1, '105MPH/20PSF', 'Roof 26 Ga.', 'Custom', '3\'', '1\'', 'Walls 26Ga', 'Vertical', '1', 'Full side', 'Full side', 0, 'Full end', 'Full end', 'Full end', 'Stem Wall', 'Roof Double Bubble', '', 1, 1, 25000, 10, 24990, 1000, 12, 0, 1012, 23990, 125, 1253, 24127, 25139, 1, 0);
 
 -- --------------------------------------------------------
 
@@ -364,15 +343,6 @@ CREATE TABLE `quoteTasks` (
   `description` text NOT NULL,
   `ready` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
---
--- Dumping data for table `quoteTasks`
---
-
-INSERT INTO `quoteTasks` (`id`, `idQuote`, `createdOn`, `assignedDate`, `title`, `description`, `ready`) VALUES
-(2, 9, '2022-05-16 20:49:33', '2022-05-18 10:00:00', 'Test task Two', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam', 0),
-(3, 9, '2022-05-16 22:26:39', '2022-05-19 10:00:00', 'Test task three', 'hsdjkshdsjksdhjksdhjksdhiksdh', 0),
-(4, 10, '2022-05-18 19:20:30', '2022-05-19 10:00:00', 'Task One', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', 0);
 
 -- --------------------------------------------------------
 
@@ -392,12 +362,10 @@ CREATE TABLE `quoteWindows` (
 --
 
 INSERT INTO `quoteWindows` (`id`, `idQuote`, `description`, `quantity`) VALUES
-(4, 9, '30x30 Window Single Pane', 2),
-(7, 9, '36x36 Window Double pane Grid', 5),
-(8, 9, '30x53 Windows Double pane Grid', 3),
-(11, 10, '36x36 Window Double pane Grid', 2),
-(12, 10, '30x53 Windows Double pane Grid', 2),
-(13, 11, '36x36 Window Double pane Grid', 1);
+(1, 1, '30x30 Window Single Pane', 1),
+(2, 1, '36x36 Window Double pane Grid', 3),
+(8, 4, '36x36 Window Double pane Grid', 2),
+(12, 4, '30x30 Window Single Pane', 3);
 
 -- --------------------------------------------------------
 
@@ -424,13 +392,13 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `username`, `password`, `name`, `surname`, `department`, `position`, `email`, `actived`, `removed`, `superuser`) VALUES
-(1, 'alexcoronell', '$2a$10$a9VvnlS3Goy5aYZh/7WkN.OHnA/0NSE1Uy1A1HOvW2exb/L8aNZ86', 'Alex', 'Coronell', 'IT', 'Manager', 'alexander@catapultsteel.com', 1, 0, 1),
-(2, 'testUser', '$2a$10$3nJNgLWKxGE1flN9ujSdE.fTO3LyWDINcRTGRwA1D2ZgGvMKWN1aC', 'Test2', 'Test2', 'IT', 'Test', 'test@catapultsteel.com', 1, 0, 1),
-(3, 'jdoe', '$2a$10$mMc8tKh1PZUs5b91vwzS9.MTvgMi3Gz25dVFhgHMBk/AnmWIRIeOi', 'John', 'Doe', 'department', 'position', 'jdoe@email.com', 1, 0, 1),
-(4, 'TestUser2', '12345', 'Test22', 'Test2', 'IT', 'Salesman', 'test@testemail.com', 1, 0, 0),
-(5, 'Test3', '1234567890', 'Test3', 'Test3', 'department', 'position', 'testname@email.com', 1, 0, 1),
-(6, 'Test4', '234578123', 'test4', 'test4', 'Sales', 'Salesman', 'test@email.com', 1, 0, 0),
-(13, 'alexcoronell2', '121215815', 'Alex', 'Coronell', 'IT', 'Manager', 'alexcoronell@gmail.com', 1, 0, 1),
+(1, 'alexcoronell', '$2a$10$BGOOz2EbQhWpfv/VUoQWzeC.Q8H.W6AmI30kv9usqRaNIGmppDZM.', 'Alex', 'Coronell', 'IT', 'Manager', 'alexander@catapultsteel.com', 1, 0, 1),
+(2, 'testUser', '$2a$10$j4FwqF7RBAPCrraowjOSv.VRcmTO2d/xtgTgXvldB3TDk3M2ZlwX6', 'Test2', 'Test2', 'IT', 'Test', 'test@catapultsteel.com', 1, 0, 1),
+(3, 'jdoe', '$2a$10$75vppMn7cElcvhy41602duWfMzm05j41nTPUzpacJuYLsfcBmNC0S', 'John', 'Doe', 'department', 'position', 'jdoe@email.com', 1, 0, 1),
+(4, 'TestUser2', '$2a$10$xvRSvnmsthOX..YxRsjYlufbMeldAzrY4FVw8K6kPo3vygGrvKMdW', 'Test22', 'Test2', 'IT', 'Salesman', 'test@testemail.com', 1, 0, 0),
+(5, 'Test3', '$2a$10$x8Tt2U8kzioRs1gsX8k.ee.iiQ9a6V3fuwXM.YD9vLYWvGPVb57V6', 'Test3', 'Test3', 'department', 'position', 'testname@email.com', 1, 0, 1),
+(6, 'Test4', '$2a$10$lLM7cX.OR7jHqTFt1vFm8OFubh6DbLSUjgmGA.ZMYvjqZNQzuLkVO', 'test4 updated', 'test4', 'Sales', 'Salesman', 'test@email.com', 1, 0, 0),
+(13, 'alexcoronell2', '$2a$10$TclJ/QQEwfgHOYEnZgc3G.P0XYRFoIVb2BX2e3kDC7iUkdOPoSc0W', 'Alex', 'Coronell', 'IT', 'Manager', 'alexcoronell@gmail.com', 1, 0, 1),
 (15, 'test5', '$2a$10$rEqlh/YP50mcLzgXGu9aEeNH6lTEkHhf9kYR4yAWoiRpLjXMrZdNW', 'test5', 'test5', 'Sales', 'Salesman', 'test2@email.com', 0, 1, 0);
 
 --
@@ -531,6 +499,7 @@ ALTER TABLE `quoteWindows`
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `email` (`email`),
+  ADD UNIQUE KEY `username` (`username`),
   ADD KEY `id` (`id`);
 
 --
@@ -565,49 +534,49 @@ ALTER TABLE `orders`
 -- AUTO_INCREMENT for table `quoteEntryDoors`
 --
 ALTER TABLE `quoteEntryDoors`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `quoteExtraPanels`
 --
 ALTER TABLE `quoteExtraPanels`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `quoteFiles`
 --
 ALTER TABLE `quoteFiles`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `quoteFrameOuts`
 --
 ALTER TABLE `quoteFrameOuts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `quoteOverheadDoors`
 --
 ALTER TABLE `quoteOverheadDoors`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `quotes`
 --
 ALTER TABLE `quotes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `quoteTasks`
 --
 ALTER TABLE `quoteTasks`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `quoteWindows`
 --
 ALTER TABLE `quoteWindows`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `users`
