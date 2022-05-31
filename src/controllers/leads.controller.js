@@ -376,7 +376,7 @@ leadController.removeNote = async(req, res) => {
 leadController.getZipcode = async(req, res) => {
     const zipcode = req.body.zipcode;
     const zipcodeData = await helpers.getZipcodeData(zipcode);
-    if (helpers.isEmptyObject(zipcodeData)) return res.status(401).send(false);
+    if (helpers.isEmptyObject(zipcodeData)) return res.status(301).send("This zipcode doesn't exist");
     return res.json(zipcodeData);
 }
 
