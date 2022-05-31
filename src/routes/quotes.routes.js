@@ -4,6 +4,7 @@ const quoteController = require('../controllers/quotes.controller');
 
 router.get('/count', quoteController.count);
 router.get('/get', quoteController.getAll);
+router.get('/getQuotesByLead/:id', quoteController.getQuotesByLead);
 router.post('/get', quoteController.get);
 router.get('/details/:id', quoteController.getDetail);
 router.post('/create', quoteController.create);

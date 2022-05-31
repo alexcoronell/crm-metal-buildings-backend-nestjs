@@ -27,6 +27,18 @@ quotesController.getAll = async(req, res) => {
     }
 }
 
+quotesController.getQuotesByLead = async(req, res) => {
+    const idLead = req.params.id;
+    const query = `SELECT id, quoteName, statusQuote, createdOn, modifiedOn, grandTotal FROM quotes WHERE idLead = ${idLead}`;
+    try {
+        const response = await pool.query(query);
+        res.json(response);
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // Get Max ID
 quotesController.maxId = async(req, res) => {
     const query = "SELECT MAX(id) AS id FROM quotes";
@@ -48,7 +60,7 @@ quotesController.get = async(req, res) => {
         const response = await pool.query(query);
         res.json(response[0]);
     } catch (e) {
-        console.error(e.error);
+        console.error(e);
         return res.status(401).send('There is a problem to show the information');
     }
 }
