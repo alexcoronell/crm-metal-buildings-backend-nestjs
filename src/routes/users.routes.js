@@ -8,6 +8,7 @@ router.get('/get', requireToken, userController.getAll);
 router.get('/getActives', requireToken, userController.getActives);
 router.post('/get', requireToken, userController.get);
 router.get('/getProfile/:id', userController.getProfile);
+router.get('/getBasic', userController.getBasicData);
 router.post('/checkSuperUser', requireToken, userController.checkSuperUser);
 router.post('/create', requireToken, userController.create);
 router.put('/update', requireToken, userController.update);
