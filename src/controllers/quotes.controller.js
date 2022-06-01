@@ -769,6 +769,45 @@ quotesController.getTasks = async(req, res) => {
     }
 }
 
+// Get Task By Lead
+quotesController.getTasksByLead = async(req, res) => {
+    const idLead = req.params.id;
+    const query = `SELECT id from quotes where idLead = ${idLead}`
+    try {
+        const response = await pool.query(query);
+        if (response.length == 0) {
+            return res.status(201).send('No data')
+        } else if (response.length == 1) {
+            const id = response[0].id;
+            const queryTasks = `SELECT * FROM quoteTasks WHERE idQuote = ${id}`
+            try {
+                const response = await pool.query(queryTasks);
+                res.json(response);
+            } catch (e) {
+                console.error(e);
+                return res.status(401).send('There is a problem to show the information');
+            }
+        } else {
+            const id = response[0].id;
+            let queryTasks = `SELECT * FROM quoteTasks WHERE idQuote = ${id}`;
+            for (let i = 1; i < response.length; i++) {
+                const currentQuote = response[i].id;
+                queryTasks += ` OR idQuote = ${currentQuote}`
+            }
+            try {
+                const response = await pool.query(queryTasks);
+                res.json(response);
+            } catch (e) {
+                console.error(e);
+                return res.status(401).send('There is a problem to show the information');
+            }
+        }
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // Get Task
 quotesController.getTask = async(req, res) => {
     const id = req.body.id;
