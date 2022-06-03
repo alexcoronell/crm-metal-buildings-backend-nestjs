@@ -756,6 +756,17 @@ quotesController.getAllTasks = async(req, res) => {
     }
 }
 
+quotesController.getCustomAllTasks = async(req, res) => {
+    const query = 'SELECT t.id, t.idQuote, t.createdOn, t.assignedDate, t.title, t.ready, q.quoteName, l.fullname FROM quoteTasks t INNER JOIN quotes q ON t.idQuote = q.id INNER JOIN leads l ON q.idLead = l.id ORDER BY id DESC';
+    try {
+        const response = await pool.query(query);
+        res.json(response);
+    } catch (e) {
+        console.error(e.error);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // Get Tasks by quote
 quotesController.getTasks = async(req, res) => {
     const id = req.params.id;

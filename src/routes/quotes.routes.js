@@ -34,6 +34,7 @@ router.delete('/removeExtraPanel/:id', quoteController.removeExtraPanel);
 
 router.get('/getTasks/:id', quoteController.getTasks);
 router.get('/getAllTasks', quoteController.getAllTasks);
+router.get('/getCustomAllTasks', quoteController.getCustomAllTasks);
 router.get('/getTasksByLead/:id', quoteController.getTasksByLead);
 router.post('/getTask', quoteController.getTask);
 router.post('/createTask', quoteController.createTask);
