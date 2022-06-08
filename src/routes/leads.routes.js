@@ -4,6 +4,7 @@ const leadController = require('../controllers/leads.controller');
 
 router.get('/count', leadController.count);
 router.get('/get', leadController.getAll);
+router.get('/getEmailLeads', leadController.getEmailLeads);
 router.get('/details/:id', leadController.getDetail)
 router.post('/get', leadController.get);
 router.post('/getIdByEmail', leadController.getIdByEmail);

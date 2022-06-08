@@ -53,6 +53,18 @@ leadController.getIdByEmail = async(req, res) => {
     }
 }
 
+// Get email from leads not removed
+leadController.getEmailLeads = async(req, res) => {
+    const query = 'SELECT email FROM leads WHERE removed = 0';
+    try {
+        const response = await pool.query(query);
+        res.json(response)
+    } catch (e) {
+        console.error(e);
+        return res.status(401).send('There is a problem to show the information');
+    }
+}
+
 // get Detail
 leadController.getDetail = async(req, res) => {
     const id = req.params.id;
