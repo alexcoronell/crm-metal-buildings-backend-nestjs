@@ -112,6 +112,11 @@ quotesController.create = async(req, res) => {
     newQuote.degreeCorners = req.body.degreeCorners;
     newQuote.delivery = req.body.delivery;
     newQuote.instalation = req.body.instalation;
+    newQuote.roofColor = req.body.roofColor;
+    newQuote.trimColor = req.body.trimColor;
+    newQuote.sidesColor = req.body.sidesColor;
+    newQuote.endsColor = req.body.endsColor;
+    newQuote.wainscoateColor = req.body.wainscoateColor;
     newQuote.certification = newQuote.certification == true ? 1 : 0;
     newQuote.wainscoate = newQuote.wainscoate == true ? 1 : 0;
     newQuote.coloredScrews = newQuote.coloredScrews == true ? 1 : 0;
@@ -225,6 +230,13 @@ quotesController.createOrder = async(req, res) => {
     newQuote.degreeCorners = req.body.degreeCorners;
     newQuote.delivery = req.body.delivery;
     newQuote.instalation = req.body.instalation;
+
+    newQuote.roofColor = req.body.roofColor;
+    newQuote.trimColor = req.body.trimColor;
+    newQuote.sidesColor = req.body.sidesColor;
+    newQuote.endsColor = req.body.endsColor;
+    newQuote.wainscoateColor = req.body.wainscoateColor;
+
     newQuote.certification = newQuote.certification == true ? 1 : 0;
     newQuote.wainscoate = newQuote.wainscoate == true ? 1 : 0;
     newQuote.coloredScrews = newQuote.coloredScrews == true ? 1 : 0;
@@ -336,6 +348,13 @@ quotesController.update = async(req, res) => {
     const delivery = req.body.delivery == true ? 1 : 0;
     const instalation = req.body.instalation == true ? 1 : 0;
 
+    // Color Variables
+    const roofColor = req.body.roofColor;
+    const trimColor = req.body.trimColor;
+    const sidesColor = req.body.sidesColor;
+    const endsColor = req.body.endsColor;
+    const wainscoateColor = req.body.wainscoateColor;
+
 
     // Price variables
     const buildingAmount = req.body.buildingAmount == null ? 0 : req.body.buildingAmount;
@@ -353,7 +372,8 @@ quotesController.update = async(req, res) => {
     const dueUponInstallation = subTotalDeposit + salesTax + cardProcessingFee;
     const grandTotal = dueUponInstallation + downpayment;
 
-    const query = `UPDATE quotes SET quoteName = '${quoteName}', width = ${width}, length = ${length}, height = ${height}, roofType = '${roofType}', anchors = '${anchors}', drawings = '${drawings}', frameGauge = '${frameGauge}', certification = ${certification}, certificationType = '${certificationType}', roofGauge = '${roofGauge}', roofPitch = '${roofPitch}', extraBraces = "${extraBraces}", extraBow = "${extraBow}", wallPanelGauge = '${wallPanelGauge}', panelDirection = '${panelDirection}', wainscoate = ${wainscoate}, leftSide = '${leftSide}', rightSide = '${rightSide}', coloredScrews = ${coloredScrews}, frontEnd = '${frontEnd}', backEnd = '${backEnd}', extraEnd = '${extraEnd}', buildOverFee = '${buildOverFee}', insulation = '${insulation}', degreeCorners = '${degreeCorners}', delivery = ${delivery}, instalation = ${instalation}, buildingAmount = ${buildingAmount}, manufacturerDiscount = ${manufacturerDiscount}, dealerDeposit = ${dealerDeposit}, cardProcessingFee = ${cardProcessingFee}, gravy = ${gravy}, salesTax = ${salesTax}, aditionalCharges = ${aditionalCharges}, subTotal = ${subTotal}, downpayment = ${downpayment}, subTotalDeposit = ${subTotalDeposit}, dueUponInstallation = ${dueUponInstallation}, grandTotal = ${grandTotal}  WHERE id = ${id}`;
+    const query = `UPDATE quotes SET quoteName = '${quoteName}', buildingType = '${buildingType}', width = ${width}, length = ${length}, height = ${height}, roofType = '${roofType}', anchors = '${anchors}', drawings = '${drawings}', frameGauge = '${frameGauge}', certification = ${certification}, certificationType = '${certificationType}', roofGauge = '${roofGauge}', roofPitch = '${roofPitch}', extraBraces = "${extraBraces}", extraBow = "${extraBow}", wallPanelGauge = '${wallPanelGauge}', panelDirection = '${panelDirection}', wainscoate = ${wainscoate}, leftSide = '${leftSide}', rightSide = '${rightSide}', coloredScrews = ${coloredScrews}, frontEnd = '${frontEnd}', backEnd = '${backEnd}', extraEnd = '${extraEnd}', buildOverFee = '${buildOverFee}', insulation = '${insulation}', degreeCorners = '${degreeCorners}', delivery = ${delivery}, instalation = ${instalation}, roofColor = '${roofColor}', trimColor = '${trimColor}', sidesColor = '${sidesColor}', endsColor = '${endsColor}', wainscoateColor = '${wainscoateColor}', buildingAmount = ${buildingAmount}, manufacturerDiscount = ${manufacturerDiscount}, dealerDeposit = ${dealerDeposit}, cardProcessingFee = ${cardProcessingFee}, gravy = ${gravy}, salesTax = ${salesTax}, aditionalCharges = ${aditionalCharges}, subTotal = ${subTotal}, downpayment = ${downpayment}, subTotalDeposit = ${subTotalDeposit}, dueUponInstallation = ${dueUponInstallation}, grandTotal = ${grandTotal}  WHERE id = ${id}`;
+    console.log(query);
     try {
         const response = await pool.query(query);
         console.log('Quote updated')
