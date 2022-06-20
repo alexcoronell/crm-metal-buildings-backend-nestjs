@@ -237,6 +237,12 @@ quotesController.createOrder = async(req, res) => {
     newQuote.endsColor = req.body.endsColor;
     newQuote.wainscoateColor = req.body.wainscoateColor;
 
+    newQuote.roofColorCode = req.body.roofColorCode;
+    newQuote.trimColorCode = req.body.trimColorCode;
+    newQuote.sidesColorCode = req.body.sidesColorCode;
+    newQuote.endsColorCode = req.body.endsColorCode;
+    newQuote.wainscoateColorCode = req.body.wainscoateColorCode;
+
     newQuote.certification = newQuote.certification == true ? 1 : 0;
     newQuote.wainscoate = newQuote.wainscoate == true ? 1 : 0;
     newQuote.coloredScrews = newQuote.coloredScrews == true ? 1 : 0;
