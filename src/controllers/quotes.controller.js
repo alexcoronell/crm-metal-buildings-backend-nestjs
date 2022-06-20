@@ -322,7 +322,6 @@ quotesController.createOrder = async(req, res) => {
 
 // Update Quote
 quotesController.update = async(req, res) => {
-    console.log(req.body);
     const id = req.body.id;
     const idLead = req.body.idLead;
     const quoteName = req.body.quoteName;
